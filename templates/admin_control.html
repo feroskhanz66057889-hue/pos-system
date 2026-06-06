@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html>
+    
+<head>
+    <title>Admin Control Panel</title>
+</head>
+
+<body>
+
+<h2>🛠 Admin Control Panel</h2>
+
+<table border="1" cellpadding="10" cellspacing="0">
+
+    <tr>
+        <th>Username</th>
+        <th>Role</th>
+        <th>Permissions</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for user in users %}
+    <tr>
+
+        <!-- Username -->
+        <td>{{ user.username }}</td>
+
+        <!-- Role -->
+        <td>{{ user.role }}</td>
+
+        <!-- Permissions -->
+        <td>
+            {% if user.view_reports == "yes" %}📊 Reports {% endif %}
+            {% if user.refunds == "yes" %}↩ Refunds {% endif %}
+            {% if user.inventory == "yes" %}📦 Inventory {% endif %}
+            {% if user.dashboard == "yes" %}🏠 Dashboard {% endif %}
+        </td>
+
+        <!-- Actions -->
+<td>
+    <a href="/edit_user/{{ user.username }}">✏ Edit</a>
+
+    &nbsp;|&nbsp;
+
+    <a href="/delete_user/{{ user.username }}"
+       onclick="return confirm('Are you sure you want to delete this user?')"
+       style="background:red;color:white;padding:5px 8px;
+              text-decoration:none;border-radius:5px;">
+        🗑 Delete
+    </a>
+</td>
+
+    </tr>
+    {% endfor %}
+
+</table>
+
+<br>
+
+<!-- Add User Button -->
+<a href="/add_user">➕ Add Cashier</a>
+
+</body>
+</html>

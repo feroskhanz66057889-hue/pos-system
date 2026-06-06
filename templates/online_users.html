@@ -1,0 +1,28 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Online Users</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;padding:20px;}
+.card{background:white;padding:15px;margin:10px;border-radius:10px;}
+.online{color:green;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<h2>🟢 Online Users</h2>
+
+{% for u in users %}
+<div class="card">
+    👤 {{ u.username }} <br>
+    🔑 {{ u.role }} <br>
+    <span class="online">ONLINE</span>
+</div>
+{% endfor %}
+
+{% if not users %}
+<p>No users online</p>
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+Lakbima Traders
+Hemathagama Road Mawanella
+Tel: +9466057889
+2026-05-18 23:00:07
+Cashier: admin
+***** REFUND RECEIPT *****
+--------------------------------
+Item Qty Price Total
+SUGER
+Rs 600.0 1 600.0 600.0
+--------------------------------
+Gross: 600.0
+Item Discount: 0.0
+Bill Discount: 0.0
+TOTAL: LKR 600.0
+PAYMENT METHOD: REFUND
+*** REFUNDED ***
+Total Items: 1
+Total Units: 1
+Thank You
+Ref: 21

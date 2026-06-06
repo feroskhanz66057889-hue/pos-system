@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Add Cashier</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f4f6f9;
+}
+
+/* TOP HEADER */
+.top-header {
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    color: white;
+    text-align: center;
+    padding: 25px;
+    animation: slideDown 1s ease-in-out;
+}
+
+.top-header h1 {
+    margin: 0;
+    font-size: 32px;
+    animation: glow 2s infinite alternate;
+}
+
+.top-header p {
+    margin: 5px 0 0;
+    opacity: 0.9;
+}
+
+/* MAIN AREA */
+.main {
+    flex: 1;
+    display: flex;
+}
+
+/* LEFT SIDE */
+.left {
+    width: 50%;
+    background: linear-gradient(135deg, #2a5298, #1e3c72);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    animation: fadeIn 1s ease-in;
+}
+
+.left h2 {
+    font-size: 28px;
+}
+
+/* RIGHT SIDE FORM */
+.right {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* FORM BOX */
+.form-box {
+    width: 320px;
+}
+
+h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #2a5298;
+    box-shadow: 0 0 8px rgba(42,82,152,0.4);
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #0072ff, #00c6ff);
+    border: none;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* BACK LINK */
+a {
+    display: block;
+    text-align: center;
+    margin-top: 15px;
+    color: #2a5298;
+    text-decoration: none;
+}
+
+/* ANIMATIONS */
+@keyframes glow {
+    from { text-shadow: 0 0 5px white; }
+    to { text-shadow: 0 0 20px #00e6ff; }
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .main {
+        flex-direction: column;
+    }
+
+    .left, .right {
+        width: 100%;
+        height: 50%;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- TOP HEADER -->
+<div class="top-header">
+    <h1>👤 Add Cashier</h1>
+    <p>Create system users securely</p>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  
+    <!-- RIGHT -->
+    <div class="right">
+
+        <div class="form-box">
+
+            <h2>Register User</h2>
+
+            <form method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <a href="/admin/control">⬅ Back to Dashboard</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

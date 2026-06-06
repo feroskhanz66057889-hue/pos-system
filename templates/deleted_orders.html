@@ -1,0 +1,485 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>DELETED ORDERS</title>
+
+<style>
+
+/* ================= BODY ================= */
+
+body{
+
+    margin:0;
+    padding:20px;
+
+    font-family:Arial;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f8fafc
+        );
+
+    text-transform:uppercase;
+
+    animation:fadeBody 0.8s ease;
+}
+
+/* PAGE LOAD */
+
+@keyframes fadeBody{
+
+    from{
+        opacity:0;
+        transform:scale(0.97);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ================= TITLE ================= */
+
+.title{
+
+    font-size:25px;
+    font-weight:800;
+
+    color:#0f172a;
+
+    letter-spacing:2px;
+
+    position:relative;
+
+    display:inline-block;
+
+    overflow:hidden;
+
+    margin-bottom:20px;
+
+    animation:
+        glowPulse 2.5s ease-in-out infinite;
+}
+
+/* MAIN GLOW */
+
+@keyframes glowPulse{
+
+    0%{
+
+        text-shadow:
+            0 0 0px #ef4444;
+
+        transform:scale(1);
+    }
+
+    50%{
+
+        text-shadow:
+            0 0 8px #ef4444,
+            0 0 18px #f87171,
+            0 0 28px #fca5a5,
+            0 0 40px #fecaca;
+
+        transform:scale(1.03);
+    }
+
+    100%{
+
+        text-shadow:
+            0 0 0px #ef4444;
+
+        transform:scale(1);
+    }
+}
+
+/* SHINE EFFECT */
+
+.title::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-80%;
+
+    width:60%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,0.8),
+            transparent
+        );
+
+    transform:skewX(-20deg);
+
+    animation:shine 3s infinite;
+}
+
+/* SHINE MOVE */
+
+@keyframes shine{
+
+    0%{
+        left:-80%;
+    }
+
+    100%{
+        left:140%;
+    }
+}
+
+/* ================= TOP BUTTONS ================= */
+
+.top-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:20px;
+
+    flex-wrap:wrap;
+
+    animation:fadeDown 0.8s ease;
+}
+
+/* BUTTON AREA ANIMATION */
+
+@keyframes fadeDown{
+
+    from{
+        opacity:0;
+        transform:translateY(-15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= BUTTON STYLE ================= */
+
+.btn{
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    text-decoration:none;
+
+    color:white;
+
+    font-size:12px;
+
+    font-weight:bold;
+
+    display:inline-block;
+
+    transition:0.3s;
+
+    box-shadow:
+        0 4px 12px rgba(0,0,0,0.12);
+}
+
+/* BUTTON HOVER */
+
+.btn:hover{
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+
+    opacity:0.95;
+}
+
+/* ================= BUTTON COLORS ================= */
+
+.dashboard{
+
+    background:
+        linear-gradient(
+            135deg,
+            #f59e0b,
+            #d97706
+        );
+}
+
+.orders{
+
+    background:
+        linear-gradient(
+            135deg,
+            #0891b2,
+            #0e7490
+        );
+}
+
+.received{
+
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #6d28d9
+        );
+}
+
+.refresh{
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+}
+
+.restore{
+
+    background:
+        linear-gradient(
+            135deg,
+            #10b981,
+            #059669
+        );
+}
+
+.delete{
+
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #dc2626
+        );
+}
+
+.admin{
+
+    background:
+        linear-gradient(
+            135deg,
+            #111827,
+            #1f2937
+        );
+}
+
+/* ================= TABLE ================= */
+
+table{
+
+    width:100%;
+
+    border-collapse:collapse;
+
+    background:white;
+
+    border-radius:14px;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
+
+    margin-top:20px;
+
+    animation:tableFade 0.8s ease;
+}
+
+/* TABLE LOAD */
+
+@keyframes tableFade{
+
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* HEADER */
+
+th{
+
+    background:#111827;
+
+    color:white;
+
+    padding:14px;
+
+    font-size:13px;
+
+    letter-spacing:1px;
+}
+
+/* CELLS */
+
+td{
+
+    padding:12px;
+
+    border-bottom:1px solid #eee;
+
+    font-size:13px;
+
+    text-align:center;
+
+    transition:0.2s;
+}
+
+/* ROW HOVER */
+
+tr:hover td{
+
+    background:#f9fafb;
+}
+
+/* ================= ACTION BOX ================= */
+
+.action-box{
+
+    display:flex;
+
+    gap:8px;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    body{
+        padding:10px;
+    }
+
+    .title{
+        font-size:24px;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+
+    .action-box{
+        flex-direction:column;
+    }
+
+    table{
+        display:block;
+        overflow-x:auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TITLE ================= -->
+
+<h2 class="title">
+    🗑 DELETED ORDERS
+</h2>
+
+<!-- ================= TOP NAVIGATION ================= -->
+
+<div class="top-buttons">
+
+    <a href="/dashboard" class="btn dashboard">
+        🏠 BACK TO DASHBOARD
+    </a>
+
+    <a href="/order_management" class="btn orders">
+        📦 ORDER MANAGEMENT
+    </a>
+
+    <a href="/received_orders" class="btn received">
+        📥 RECEIVED ORDERS
+    </a>
+
+    <a href="/deleted_orders" class="btn refresh">
+        🔄 REFRESH
+    </a>
+
+</div>
+
+<!-- ================= TABLE ================= -->
+
+<table>
+
+<tr>
+
+    <th>ORDER CODE</th>
+    <th>PRODUCT</th>
+    <th>QTY</th>
+    <th>SUPPLIER</th>
+    <th>ACTIONS</th>
+
+</tr>
+
+{% for r in deleted_data %}
+
+<tr>
+
+    <td>{{ r.order_code }}</td>
+
+    <td>{{ r.product }}</td>
+
+    <td>{{ r.qty }}</td>
+
+    <td>{{ r.supplier }}</td>
+
+    <td>
+
+        <div class="action-box">
+
+            <!-- RESTORE -->
+
+            <a
+                href="/restore_deleted_order/{{ r.order_code }}"
+                class="btn restore"
+                onclick="return confirm('RESTORE THIS ORDER?')"
+            >
+                ♻ RESTORE
+            </a>
+
+            <!-- DELETE FOREVER -->
+
+            <a
+                href="/admin_delete_check/{{ r.order_code }}"
+                class="btn admin"
+                onclick="return confirm('ADMIN: ENTER PASSWORD TO DELETE FOREVER')"
+            >
+                🔐 DELETE FOREVER
+            </a>
+
+        </div>
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

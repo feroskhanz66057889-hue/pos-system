@@ -1,0 +1,244 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>POS System Guide</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family:'Segoe UI', Arial;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+    color:white;
+}
+
+/* LAYOUT */
+.wrapper{
+    display:flex;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:260px;
+    background:#111827;
+    height:100vh;
+    padding:20px;
+    position:fixed;
+    overflow-y:auto;
+}
+
+.sidebar h2{
+    color:#60a5fa;
+}
+
+.sidebar a{
+    display:block;
+    padding:10px;
+    margin:6px 0;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+.sidebar a:hover{
+    background:#2563eb;
+}
+
+/* POS BUTTON */
+.sidebar a.pos{
+    background:#10b981;
+    font-weight:bold;
+}
+
+/* CONTENT */
+.content{
+    margin-left:280px;
+    padding:20px;
+}
+
+.card{
+    background:#1e293b;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+}
+
+h2{
+    color:#60a5fa;
+}
+
+p{
+    line-height:1.7;
+    color:#e2e8f0;
+}
+
+.step{
+    background:#0b1220;
+    padding:10px;
+    margin:6px 0;
+    border-left:4px solid #3b82f6;
+    border-radius:6px;
+}
+
+.code{
+    background:#0f172a;
+    padding:10px;
+    border-radius:8px;
+    font-family:monospace;
+    color:#93c5fd;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <h2>📘 POS GUIDE</h2>
+
+    <a href="#dashboard">Dashboard</a>
+    <a href="#pos">POS System</a>
+    <a href="#products">Products</a>
+    <a href="#inventory">Inventory</a>
+    <a href="#reports">Reports</a>
+    <a href="#sales">Sales Report</a>
+    <a href="#orders">Orders</a>
+    <a href="#refunds">Refunds</a>
+    <a href="#login">Login System</a>
+    <a href="#developer">Developer</a>
+
+    <hr>
+
+    <a href="/pos" class="pos">🧾 OPEN POS</a>
+    <a href="/dashboard">⬅  BACK TO DASHBOARD</a>
+
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="card" id="dashboard">
+        <h2>📊 Dashboard</h2>
+        <p>The dashboard is the main control center of your POS system.</p>
+
+        <div class="step">✔ Total Sales</div>
+        <div class="step">✔ Total Profit</div>
+        <div class="step">✔ Low Stock Alerts</div>
+        <div class="step">✔ Recent Sales</div>
+        <div class="step">✔ Expiring Products</div>
+    </div>
+
+    <!-- POS -->
+    <div class="card" id="pos">
+        <h2>🧾 POS System</h2>
+        <p>This is the billing screen where sales are created.</p>
+
+        <div class="step">1. Scan barcode or select product</div>
+        <div class="step">2. Add quantity</div>
+        <div class="step">3. Apply discount</div>
+        <div class="step">4. Select payment method</div>
+        <div class="step">5. Checkout & Print receipt</div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="card" id="products">
+        <h2>📦 Products Page</h2>
+        <p>Manage all product data here.</p>
+
+        <div class="step">✔ Add products</div>
+        <div class="step">✔ Edit products</div>
+        <div class="step">✔ Upload images</div>
+        <div class="step">✔ Set stock & price</div>
+    </div>
+
+    <!-- INVENTORY -->
+    <div class="card" id="inventory">
+        <h2>📊 Inventory</h2>
+        <p>Stock management and tracking.</p>
+
+        <div class="step">✔ Stock quantity</div>
+        <div class="step">✔ Stock value</div>
+        <div class="step">✔ Low stock alerts</div>
+        <div class="step">✔ Expiry tracking</div>
+    </div>
+
+    <!-- REPORTS -->
+    <div class="card" id="reports">
+        <h2>📈 Reports Page</h2>
+        <p>Business performance reports.</p>
+
+        <div class="step">✔ Daily report</div>
+        <div class="step">✔ Monthly report</div>
+        <div class="step">✔ Yearly report</div>
+        <div class="step">✔ Date filtering</div>
+    </div>
+
+    <!-- SALES -->
+    <div class="card" id="sales">
+        <h2>💰 Sales Report</h2>
+        <p>Detailed sales history and profit tracking.</p>
+
+        <div class="step">✔ Bill-wise sales</div>
+        <div class="step">✔ Profit tracking</div>
+        <div class="step">✔ Item details</div>
+    </div>
+
+    <!-- ORDERS -->
+    <div class="card" id="orders">
+        <h2>📦 Orders System</h2>
+        <p>Supplier order management system.</p>
+
+        <div class="step">✔ Create orders</div>
+        <div class="step">✔ Receive orders</div>
+        <div class="step">✔ Track status</div>
+        <div class="step">✔ Delete / restore</div>
+    </div>
+
+    <!-- REFUNDS -->
+    <div class="card" id="refunds">
+        <h2>↩ Refund System</h2>
+        <p>Handles return and refund process.</p>
+
+        <div class="step">✔ Validate bill</div>
+        <div class="step">✔ Restore stock</div>
+        <div class="step">✔ Save refund history</div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="card" id="login">
+        <h2>🔐 Login System</h2>
+
+        <div class="code">
+            Username: admin<br>
+            Password: ****************
+        </div>
+    </div>
+
+    <!-- DEVELOPER (UPDATED SECTION) -->
+    <div class="card" id="developer">
+        <h2>👨‍💻 Application Developer</h2>
+
+        <p>
+            This POS system is designed as a full retail management solution for shop owners.
+            It is built for speed, offline usage, and easy management without database servers.
+        </p>
+
+        <div class="step">👤 Developer: Feroskhan (M.Feroskhan)</div>
+        <div class="step">⚙ Role: Full Stack Developer (Flask + Frontend + Backend)</div>
+        <div class="step">💾 System Type: Offline Web POS System</div>
+        <div class="step">📦 Storage: CSV + JSON File System</div>
+        <div class="step">🚀 Version: 1.0</div>
+        <div class="step">🏪 Built For: Retail Shop Management</div>
+        <div class="step">📞 Support: WhatsApp: 0094-766684243 / E-mail:feroskhanz66057889@gmail.com</div>
+    </div>
+
+</div>
+</div>
+
+</body>
+</html>

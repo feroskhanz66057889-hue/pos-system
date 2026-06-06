@@ -1,0 +1,4 @@
+username,password,role,view_reports,refunds,inventory,dashboard,pos,online
+admin,1,admin,yes,yes,yes,yes,yes,1
+RAIYAAN,1,cashier,yes,no,no,no,yes,0
+FEROS,1,cashier,,,,,,1

@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Receipt</title>
+
+<style>
+
+/* ✅ PRINT SIZE */
+@page {
+    size: 72mm auto;
+    margin: 0;
+}
+
+body{
+    font-family: monospace;
+    width: 72mm;
+    margin: 0 auto;
+    padding: 5px;
+    font-size: 12px;
+}
+
+.center { text-align: center; }
+.right { text-align: right; }
+
+hr{
+    border: none;
+    border-top: 1px dashed #000;
+    margin: 5px 0;
+}
+
+.title{
+    font-size: 16px;
+    font-weight: bold;
+}
+
+table{
+    width: 100%;
+    font-size: 12px;
+    border-collapse: collapse;
+}
+
+td{
+    padding: 2px 0;
+}
+
+.old{
+    text-decoration: line-through;
+    font-size: 10px;
+    color: gray;
+}
+
+.new{
+    font-weight: bold;
+}
+
+.total-big{
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 5px;
+}
+
+.footer{
+    text-align: center;
+    margin-top: 5px;
+}
+
+@media screen {
+    body{
+        width: 280px;
+    }
+}
+
+</style>
+</head>
+
+<body onload="autoPrint()">
+
+<body>
+
+{% if refund_status == "REFUNDED" %}
+<div style="
+text-align:center;
+font-size:24px;
+font-weight:bold;
+color:red;
+margin-bottom:10px;
+">
+*** REFUNDED ***
+</div>
+<hr>
+{% endif %}
+
+<div class="center title">Lakbima Traders</div>
+<hr>
+{% if is_copy %}
+<div style="text-align:center;
+font-size:20px;
+font-weight:bold;
+color:red;">
+    DUPLICATE RECEIPT
+</div>
+{% endif %}
+
+</body>
+</html>
+
+<script> setTimeout(() => { window.location.href = "/pos"; }, 2000); // 2 seconds </script>
+
+<div class="center title"></div>
+<div class="center">Hemathagama Road Mawanella</div>
+<div class="center">Tel: +9466057889</div>
+
+<hr>
+
+<div class="center">{{ date }}</div>
+<div class="center">Cashier: 1</div>
+
+<hr>
+
+<table>
+<tr>
+    <td>Item</td>
+    <td class="right">Qty</td>
+    <td class="right">Price</td>
+    <td class="right">Total</td>
+</tr>
+
+{% for i in items %}
+<tr>
+    <td>
+        {{ i.name }}<br>
+
+        {% if i.price != i.final %}
+            <span class="old">Rs {{ "%.2f"|format(i.price) }}</span><br>
+            <span class="new">Rs {{ "%.2f"|format(i.final) }}</span>
+        {% else %}
+            <span class="new">Rs {{ "%.2f"|format(i.price) }}</span>
+        {% endif %}
+    </td>
+
+    <td class="right">{{ i.qty }}</td>
+
+    <td class="right">
+        {{ "%.2f"|format(i.final) }}
+    </td>
+
+    <td class="right">
+        {{ "%.2f"|format(i.total) }}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<hr>
+
+<div>Gross: {{ "%.2f"|format(gross) }}</div>
+
+<!-- ✅ SAFE FIX (NO ERROR EVER) -->
+<div>Item Discount: {{ "%.2f"|format(item_discount if item_discount is defined else 0) }}</div>
+<div>Bill Discount: {{ "%.2f"|format(bill_discount if bill_discount is defined else 0) }}</div>
+
+<hr>
+
+<div class="total-big">
+TOTAL: LKR {{ "%.2f"|format(total) }}
+</div>
+
+<hr>
+
+<b>PAYMENT METHOD:</b>
+{{ payment_method }}
+
+<br><br>
+
+{% if payment_method == "CASH" %}
+
+CASH:
+{{ "%.2f"|format(cash) }}
+
+<br>
+
+BALANCE:
+{{ "%.2f"|format(balance) }}
+
+{% elif payment_method == "CARD" %}
+
+CARD PAYMENT:
+{{ "%.2f"|format(card_amount) }}
+
+<br>
+
+CARD TYPE:
+{{ card_type }}
+
+<br>
+
+BALANCE:
+{{ "%.2f"|format(balance) }}
+
+{% elif payment_method == "BANK" %}
+
+BANK TRANSFER
+
+<br>
+
+REFERENCE:
+{{ bank_ref }}
+
+{% elif payment_method == "QR" %}
+
+QR PAYMENT
+
+{% elif payment_method == "MIXED" %}
+
+CASH:
+{{ "%.2f"|format(mix_cash) }}
+
+<br>
+
+CARD:
+{{ "%.2f"|format(mix_card) }}
+
+<br>
+
+BALANCE:
+{{ "%.2f"|format(balance) }}
+
+{% endif %}
+
+<hr>
+
+<div>Total Items: {{ items|length }}</div>
+<div>Total Units: {{ units }}</div>
+
+<hr>
+
+<div class="footer">Thank You</div>
+
+<hr>
+
+<div class="center">Ref: {{ bill_id }}</div>
+<script>
+
+function autoPrint(){
+
+    window.print();
+
+    // CLOSE AUTOMATICALLY
+    setTimeout(() => {
+        window.close();
+    }, 1000);
+
+}
+
+</script>
+
+</body>
+</html>

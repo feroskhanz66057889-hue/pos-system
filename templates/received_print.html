@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>RECEIVED PRINT</title>
+
+<style>
+
+@page {
+    size: 72mm auto;
+    margin: 0;
+}
+
+body{
+    font-family: monospace;
+    width: 72mm;
+    padding: 5px;
+    font-size: 12px;
+}
+
+.center { text-align: center; }
+.right { text-align: right; }
+
+hr{
+    border: none;
+    border-top: 1px dashed #000;
+}
+
+.title{
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.total{
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}
+
+@media screen {
+    body{ width: 280px; }
+}
+
+</style>
+</head>
+
+<body onload="window.print()">
+
+<div class="center title">SHOPE LACK BIMA </div>
+<div class="center">PURCHASE RECEIPT</div>
+
+<hr>
+
+<div>ORDER: {{ r.order_code }}</div>
+<div>DATE: {{ r.received_date }}</div>
+
+<hr>
+
+<div>PRODUCT: {{ r.product }}</div>
+<div>SUPPLIER: {{ r.supplier }}</div>
+<div>UNIT: {{ r.unit }}</div>
+<div>QTY: {{ r.received_qty if r.received_qty not in [None, '', '0'] else r.qty }}<div>
+
+<hr>
+
+<div>INVOICE: {{ r.invoice_no }}</div>
+<div>AMOUNT: RS {{ r.invoice_amount }}</div>
+<div>PAID: RS {{ r.paid_amount }}</div>
+<div>BALANCE: RS {{ r.balance }}</div>
+
+<hr>
+
+<div>DELIVERED BY: {{ r.delivered_by }}</div>
+
+<hr>
+
+<div class="total">THANK YOU</div>
+
+<hr>
+
+<script>
+setTimeout(() => {
+    window.location.href = "/received_orders";
+}, 1500);
+</script>
+
+</body>
+</html>

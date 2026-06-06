@@ -1,0 +1,610 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+<title>Products</title>
+
+<style>
+/* ================= BODY FADE ================= */
+.form-box h3{
+    background:#f3f4f6;
+    padding:12px;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    text-align:initial;
+    letter-spacing:1px;
+}
+
+body{
+    animation: fadeBody 1s ease-in;
+}
+
+@keyframes fadeBody{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* ================= TITLE GLOW + SHINE ================= */
+
+.animated-refund-title{
+    font-size:25px;
+    font-weight:800;
+    color:#0f172a;
+    letter-spacing:2px;
+
+    position:relative;
+    display:inline-block;
+    overflow:hidden;
+
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* GLOW EFFECT */
+@keyframes glowPulse{
+    0%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+
+    50%{
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 18px #60a5fa,
+            0 0 28px #93c5fd,
+            0 0 40px #bfdbfe;
+        transform:scale(1.03);
+    }
+
+    100%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+}
+
+/* SHINE EFFECT */
+.animated-refund-title::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-80%;
+    width:60%;
+    height:100%;
+
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+
+    transform:skewX(-20deg);
+
+    animation: shine 3s linear infinite;
+}
+
+@keyframes shine{
+    0%{ left:-80%; }
+    100%{ left:140%; }
+}
+.animated-title{
+    font-size:34px;
+    font-weight:bold;
+    perspective:1000px;
+}
+
+.animated-title span{
+    display:inline-block;
+    animation:rotateLetter 2s infinite;
+    transform-origin:center;
+}
+
+@keyframes rotateLetter{
+    0%{
+        transform:rotateY(0deg);
+        opacity:1;
+    }
+    50%{
+        transform:rotateY(180deg);
+        opacity:0.5;
+    }
+    100%{
+        transform:rotateY(360deg);
+        opacity:1;
+    }
+}
+
+/* ================= BODY ================= */
+
+body{
+    margin:0;
+    padding:25px;
+    font-family:Arial;
+    background:#f3f4f6;
+    text-transform:uppercase;
+    color:#111827;
+}
+
+/* ================= TOP BAR ================= */
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+/* ================= TITLE ================= */
+
+.animated-products-title{
+    font-size:34px;
+    font-weight:bold;
+    perspective:1000px;
+    color:#111827;
+}
+
+.animated-products-title span{
+    display:inline-block;
+    animation:rotateLetter 2s infinite;
+    transform-origin:center;
+}
+
+@keyframes rotateLetter{
+    0%{transform:rotateY(0deg);opacity:1;}
+    50%{transform:rotateY(180deg);opacity:0.5;}
+    100%{transform:rotateY(360deg);opacity:1;}
+}
+
+/* ================= BUTTONS ================= */
+
+.top-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.btn{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+    transition:0.3s;
+    color:white;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+.print-btn{background:#10b981;}
+.dashboard-btn{background:#2563eb;}
+
+/* ================= STATS ================= */
+
+.stats{
+    display:flex;
+    gap:15px;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+}
+
+.stat{
+    flex:1;
+    min-width:200px;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.stat h3{
+    margin:0;
+    font-size:13px;
+    color:#6b7280;
+}
+
+.stat h2{
+    margin-top:8px;
+    font-size:24px;
+    color:#111827;
+}
+
+/* ================= FORM BOX ================= */
+
+.form-box{
+    background:white;
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    margin-bottom:30px;
+}
+
+/* ================= FORM GRID ================= */
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+}
+
+/* ================= INPUTS ================= */
+
+label{
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:6px;
+    display:block;
+    color:#374151;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #d1d5db;
+    box-sizing:border-box;
+    font-size:14px;
+    text-transform:uppercase;
+}
+
+/* ================= ADD BUTTON ================= */
+
+.add-btn{
+    width:100%;
+    margin-top:20px;
+    background:#10b981;
+    color:white;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:bold;
+}
+
+/* ================= PRODUCT GRID ================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+    gap:20px;
+}
+
+/* ================= CARD ================= */
+
+.card{
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+/* ================= IMAGE ================= */
+
+.card img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+}
+
+/* ================= CONTENT ================= */
+
+.card-content{
+    padding:15px;
+}
+
+.product-name{
+    font-size:16px;
+    font-weight:bold;
+}
+
+.stock{
+    font-size:13px;
+    color:#6b7280;
+}
+
+/* ================= PRICE ================= */
+
+.old-price{
+    text-decoration:line-through;
+    color:#9ca3af;
+}
+
+.new-price{
+    color:#10b981;
+    font-size:20px;
+    font-weight:bold;
+}
+
+/* ================= ACTIONS ================= */
+
+.actions{
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.edit,
+.delete{
+    flex:1;
+    padding:8px;
+    border-radius:8px;
+    text-align:center;
+    color:white;
+    text-decoration:none;
+    font-size:13px;
+}
+
+.edit{background:#3b82f6;}
+.delete{background:#ef4444;}
+
+</style>
+</head>
+
+<body>
+
+
+<div class="top-bar">
+<div class="animated-refund-title">
+  ADD NEW PRODUCTS
+</div>
+
+
+    <div class="top-buttons">
+
+        <button class="btn print-btn" onclick="window.print()">🖨 PRINT</button>
+
+        <a href="/dashboard" class="btn dashboard-btn">⬅ BACK TO DASHBOARD</a>
+
+    </div>
+
+</div>
+
+<!-- ================= STATS (NEW ADDED) ================= -->
+
+<div class="stats">
+
+    <div class="stat">
+        <h3>TOTAL PRODUCTS</h3>
+        <h2>{{ products|length }}</h2>
+    </div>
+
+    <div class="stat">
+        <h3>DISCOUNT ITEMS</h3>
+        <h2>
+            {{
+                products
+                | selectattr('discount','gt',0)
+                | list
+                | length
+            }}
+        </h2>
+    </div>
+
+</div>
+
+<!-- ================= FORM ================= -->
+
+<!-- ================= FORM ================= -->
+
+<div class="form-box">
+
+<form action="/add_product" method="POST" enctype="multipart/form-data">
+
+<!-- ================= SUPPLIER DETAILS ================= -->
+
+<h3 style="margin-bottom:15px;color:#2563eb;">
+    🏢 SUPPLIER DETAILS
+</h3>
+
+<div class="form-grid">
+
+    <div>
+        <label>🏢 SUPPLIER NAME</label>
+        <input type="text" name="supplier_name">
+    </div>
+
+    <div>
+        <label>☎ TELEPHONE</label>
+        <input type="text" name="supplier_tel">
+    </div>
+
+    <div>
+        <label>📱 MOBILE NUMBER</label>
+        <input type="text" name="supplier_mobile">
+    </div>
+
+    <div>
+        <label>📧 EMAIL ADDRESS</label>
+        <input type="email" name="supplier_email">
+    </div>
+
+    <div style="grid-column:1 / -1;">
+        <label>📍 ADDRESS</label>
+        <input type="text" name="supplier_address">
+    </div>
+
+</div>
+
+<hr style="margin:25px 0;">
+
+<!-- ================= PRODUCT DETAILS ================= -->
+
+<h3 style="margin-bottom:15px;color:#10b981;">
+    📦 PRODUCT DETAILS
+</h3>
+
+<div class="form-grid">
+
+    <div>
+        <label>⏳ EXPIRE DATE</label>
+        <input type="date" name="expire_date" required>
+    </div>
+
+    <div>
+        <label>📦 ITEM CODE / BARCODE</label>
+        <input type="text" name="barcode" required>
+    </div>
+
+    <div>
+        <label>🛒 ITEM NAME</label>
+        <input type="text" name="name" required>
+    </div>
+
+    <div>
+        <label>💰 COST PRICE</label>
+        <input type="number" step="0.01" name="cost">
+    </div>
+
+    <div>
+        <label>🏷 SELL PRICE</label>
+        <input type="number" step="0.01" name="sell">
+    </div>
+
+    <div>
+        <label>🎯 ITEM DISCOUNT</label>
+        <input type="number" step="0.01" name="discount" value="0">
+    </div>
+
+    <div>
+        <label>📦 STOCK QTY</label>
+        <input type="number" name="stock" value="0">
+    </div>
+
+    <div>
+        <label>⚖ UNIT TYPE</label>
+        <select name="unit">
+            <option>EACH</option>
+            <option>KG</option>
+            <option>GRAM</option>
+            <option>LITER</option>
+            <option>ML</option>
+        </select>
+    </div>
+
+    <div>
+        <label>🖼 IMAGE</label>
+        <input type="file" name="image">
+    </div>
+
+</div>
+
+<button class="add-btn" type="submit">
+    ➕ ADD PRODUCT
+</button>
+
+</form>
+
+</div>
+
+<!-- ================= PRODUCTS ================= -->
+
+<div class="grid">
+
+{% for p in products %}
+
+<div class="card">
+
+    {% if p.image %}
+    <img src="/static/uploads/{{ p.image }}">
+    {% else %}
+    <img src="https://via.placeholder.com/300x200">
+    {% endif %}
+
+    <div class="card-content">
+
+        <div class="product-name">{{ p.name }}</div>
+
+        <div class="stock">STOCK {{ p.stock }}</div>
+
+        {% if p.discount > 0 %}
+            <div class="old-price">RS {{ p.sell }}</div>
+            <div class="new-price">RS {{ p.sell - p.discount }}</div>
+        {% else %}
+            <div class="new-price">RS {{ p.sell }}</div>
+        {% endif %}
+
+        <div class="actions">
+            <a class="edit" href="/edit_product/{{ p.barcode }}">EDIT</a>
+<a class="delete"
+href="/admin_delete_verify/{{ p.barcode }}">
+DELETE
+</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+<script>
+const title = document.querySelector(".animated-title");
+const text = title.innerText;
+
+title.innerHTML = "";
+
+text.split("").forEach((letter, i) => {
+
+    const span = document.createElement("span");
+
+    span.innerHTML = letter === " " ? "&nbsp;" : letter;
+
+    span.style.animationDelay = `${i * 0.1}s`;
+
+    title.appendChild(span);
+});
+
+
+
+
+function deleteProduct(barcode){
+
+    let password = prompt("ENTER ADMIN PASSWORD");
+
+    if(password === null){
+        return;
+    }
+
+    fetch("/verify_admin_password", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            password:password
+        })
+    })
+
+    .then(res => res.json())
+
+    .then(data => {
+
+        if(data.success){
+
+            if(confirm("DELETE THIS PRODUCT ?")){
+
+                window.location.href =
+                    "/delete_product/" + barcode;
+            }
+
+        }else{
+
+            alert("WRONG ADMIN PASSWORD");
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>

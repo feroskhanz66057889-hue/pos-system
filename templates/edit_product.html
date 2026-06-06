@@ -1,0 +1,560 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <title>EDIT PRODUCT</title>
+
+<style>
+.section-title{
+    background:#eff6ff;
+    color:#2563eb;
+    text-align:left;
+    padding:12px;
+    border-radius:10px;
+    margin-top:15px;
+    margin-bottom:15px;
+    font-size:18px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+.product-title{
+    background:#ecfdf5;
+    color:#059669;
+}
+/* ================= BODY ================= */
+
+body{
+
+    margin:0;
+    padding:20px;
+
+    font-family:Arial;
+
+    background:
+        linear-gradient(
+            135deg,
+            #eef2ff,
+            #f8fafc
+        );
+
+    text-transform:uppercase;
+
+    animation:fadeBody 0.8s ease;
+}
+
+/* PAGE LOAD */
+
+@keyframes fadeBody{
+
+    from{
+        opacity:0;
+        transform:scale(0.97);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ================= GLOBAL ================= */
+
+input,
+textarea,
+select,
+button{
+
+    text-transform:uppercase;
+    font-family:Arial;
+}
+
+/* ================= MAIN BOX ================= */
+
+.box{
+
+    background:white;
+
+    max-width:550px;
+
+    margin:auto;
+
+    padding:25px;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 8px 25px rgba(0,0,0,0.08);
+
+    animation:boxFade 0.8s ease;
+
+    transition:0.3s;
+}
+
+.box:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* BOX ANIMATION */
+
+@keyframes boxFade{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= TITLE ================= */
+
+h2{
+
+    margin-top:0;
+    margin-bottom:20px;
+
+    font-size:30px;
+    font-weight:800;
+
+    color:#0f172a;
+
+    letter-spacing:2px;
+
+    position:relative;
+
+    display:inline-block;
+
+    overflow:hidden;
+
+    animation:
+        glowPulse 2.5s ease-in-out infinite;
+}
+
+/* TITLE GLOW */
+
+@keyframes glowPulse{
+
+    0%{
+
+        text-shadow:
+            0 0 0px #3b82f6;
+
+        transform:scale(1);
+    }
+
+    50%{
+
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 18px #60a5fa,
+            0 0 28px #93c5fd,
+            0 0 40px #bfdbfe;
+
+        transform:scale(1.03);
+    }
+
+    100%{
+
+        text-shadow:
+            0 0 0px #3b82f6;
+
+        transform:scale(1);
+    }
+}
+
+/* SHINE EFFECT */
+
+h2::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-80%;
+
+    width:60%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,0.8),
+            transparent
+        );
+
+    transform:skewX(-20deg);
+
+    animation:shine 3s infinite;
+}
+
+/* SHINE MOVE */
+
+@keyframes shine{
+
+    0%{
+        left:-80%;
+    }
+
+    100%{
+        left:140%;
+    }
+}
+
+/* ================= LABEL ================= */
+
+label{
+
+    display:block;
+
+    margin-top:14px;
+    margin-bottom:5px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    color:#374151;
+}
+
+/* ================= INPUT ================= */
+
+input,
+select{
+
+    width:100%;
+
+    padding:12px;
+
+    border-radius:10px;
+
+    border:1px solid #d1d5db;
+
+    box-sizing:border-box;
+
+    font-size:14px;
+
+    background:#f9fafb;
+
+    transition:0.3s;
+}
+
+/* INPUT FOCUS */
+
+input:focus,
+select:focus{
+
+    outline:none;
+
+    border-color:#3b82f6;
+
+    background:white;
+
+    box-shadow:
+        0 0 10px rgba(59,130,246,0.25);
+}
+
+/* ================= BUTTON ================= */
+
+button{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+/* BUTTON HOVER */
+
+button:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 0 12px #3b82f6,
+        0 0 24px #60a5fa;
+}
+
+/* BUTTON CLICK */
+
+button:active{
+
+    transform:scale(0.98);
+}
+
+/* ================= IMAGE ================= */
+
+img{
+
+    width:130px;
+    height:130px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    margin-top:15px;
+
+    border:3px solid #e5e7eb;
+
+    transition:0.3s;
+}
+
+img:hover{
+
+    transform:scale(1.05);
+
+    border-color:#3b82f6;
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back{
+
+    display:inline-block;
+
+    margin-bottom:20px;
+
+    text-decoration:none;
+
+    color:white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #1d4ed8
+        );
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.back:hover{
+
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 0 12px rgba(59,130,246,0.4);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+    body{
+        padding:10px;
+    }
+
+    .box{
+        padding:18px;
+    }
+
+    h2{
+        font-size:24px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+    <!-- BACK -->
+    <a href="/products" class="back">
+        ⬅ BACK TO PRODUCTS
+    </a>
+
+    <!-- TITLE -->
+    <h2>
+        ✏ EDIT PRODUCT
+    </h2>
+
+    <!-- FORM -->
+<form method="POST" enctype="multipart/form-data">
+
+    <!-- ================= SUPPLIER DETAILS ================= -->
+
+    <h3 class="section-title">
+        🏢 SUPPLIER DETAILS
+    </h3>
+
+    <label>🏢 SUPPLIER NAME</label>
+    <input
+        type="text"
+        name="supplier_name"
+        value="{{ product.supplier_name }}"
+    >
+
+    <label>☎ TELEPHONE</label>
+    <input
+        type="text"
+        name="supplier_tel"
+        value="{{ product.supplier_tel }}"
+    >
+
+    <label>📱 MOBILE NUMBER</label>
+    <input
+        type="text"
+        name="supplier_mobile"
+        value="{{ product.supplier_mobile }}"
+    >
+
+    <label>📧 EMAIL ADDRESS</label>
+    <input
+        type="email"
+        name="supplier_email"
+        value="{{ product.supplier_email }}"
+    >
+
+    <label>📍 ADDRESS</label>
+    <input
+        type="text"
+        name="supplier_address"
+        value="{{ product.supplier_address }}"
+    >
+
+    <hr style="margin:25px 0;">
+
+    <!-- ================= PRODUCT DETAILS ================= -->
+
+    <h3 class="section-title product-title">
+        📦 PRODUCT DETAILS
+    </h3>
+
+    <!-- BARCODE -->
+    <label>📦 BARCODE</label>
+    <input
+        type="text"
+        name="barcode"
+        value="{{ product.barcode }}"
+        readonly
+    >
+
+    <!-- EXPIRE -->
+    <label>⏳ EXPIRE DATE</label>
+    <input
+        type="date"
+        name="expire_date"
+        value="{{ product.expire_date }}"
+    >
+
+    <!-- NAME -->
+    <label>🛒 PRODUCT NAME</label>
+    <input
+        type="text"
+        name="name"
+        value="{{ product.name }}"
+        required
+    >
+
+    <!-- COST -->
+    <label>💰 COST PRICE</label>
+    <input
+        type="number"
+        step="0.01"
+        name="cost"
+        value="{{ product.cost }}"
+    >
+
+    <!-- SELL -->
+    <label>🏷 SELL PRICE</label>
+    <input
+        type="number"
+        step="0.01"
+        name="sell"
+        value="{{ product.sell }}"
+    >
+
+    <!-- DISCOUNT -->
+    <label>🎯 DISCOUNT</label>
+    <input
+        type="number"
+        step="0.01"
+        name="discount"
+        value="{{ product.discount }}"
+    >
+
+    <!-- STOCK -->
+    <label>📦 STOCK</label>
+    <input
+        type="number"
+        name="stock"
+        value="{{ product.stock }}"
+    >
+
+    <!-- UNIT -->
+    <label>⚖ UNIT TYPE</label>
+    <select name="unit">
+
+        <option value="each" {% if product.unit=="each" %}selected{% endif %}>each</option>
+        <option value="kg" {% if product.unit=="kg" %}selected{% endif %}>KG</option>
+        <option value="gram" {% if product.unit=="gram" %}selected{% endif %}>GRAM</option>
+        <option value="liter" {% if product.unit=="liter" %}selected{% endif %}>LITER</option>
+        <option value="ml" {% if product.unit=="ml" %}selected{% endif %}>ML</option>
+
+    </select>
+
+    <!-- IMAGE -->
+    <label>🖼 CHANGE IMAGE</label>
+    <input
+        type="file"
+        name="image"
+        accept="image/*"
+    >
+
+    {% if product.image %}
+        <img src="/static/uploads/{{ product.image }}">
+    {% endif %}
+
+    <button type="submit">
+        💾 UPDATE PRODUCT
+    </button>
+
+</form>
+
+</div>
+
+</body>
+</html>

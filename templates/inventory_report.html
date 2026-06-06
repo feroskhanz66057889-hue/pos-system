@@ -1,0 +1,337 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>FULL INVENTORY REPORT</title>
+
+<style>
+/* ================= TITLE GLOW ANIMATION ================= */
+
+.title{
+    font-size:28px;
+    font-weight:800;
+    color:#0f172a;
+    letter-spacing:2px;
+
+    position:relative;
+    display:inline-block;
+    overflow:hidden;
+
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* MAIN GLOW EFFECT */
+@keyframes glowPulse{
+
+    0%{
+        text-shadow:
+            0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+
+    50%{
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 18px #60a5fa,
+            0 0 28px #93c5fd,
+            0 0 40px #bfdbfe;
+        transform:scale(1.03);
+    }
+
+    100%{
+        text-shadow:
+            0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+}
+
+/* MOVING SHINE EFFECT */
+.title::after{
+    content:"";
+
+    position:absolute;
+    top:0;
+    left:-80%;
+
+    width:60%;
+    height:100%;
+
+    background:
+    linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+
+    transform:skewX(-20deg);
+
+    animation: shine 3s linear infinite;
+}
+
+/* SHINE MOVE */
+@keyframes shine{
+    0%{
+        left:-80%;
+    }
+
+    100%{
+        left:140%;
+    }
+}
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial;
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+    text-transform:uppercase;
+    animation:fadeBody 1s ease-in;
+}
+
+@keyframes fadeBody{
+    from{opacity:0}
+    to{opacity:1}
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+
+
+/* BUTTON */
+.btn{
+    padding:10px 14px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+.print{background:#10b981;}
+.back{background:#2563eb;}
+
+/* FILTER */
+.filter{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    display:flex;
+    gap:10px;
+}
+
+input,select{
+    padding:10px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    flex:1;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:15px;
+}
+
+/* BOX */
+.box{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.box:hover{
+    transform:translateY(-5px);
+}
+
+.box h3{
+    margin:0;
+    padding-bottom:10px;
+    border-bottom:1px solid #eee;
+}
+
+/* ITEMS */
+.item{
+    padding:6px 0;
+    border-bottom:1px solid #f1f1f1;
+    font-size:13px;
+}
+
+/* COLORS */
+.red{color:#ef4444;}
+.orange{color:#f59e0b;}
+.green{color:#10b981;}
+.blue{color:#3b82f6;}
+
+/* PRINT */
+@media print{
+    .filter,.btn{display:none;}
+    body{background:white;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="title">📊 ITEMS FULL RECORDS</div>
+
+    <div>
+        <button class="btn print" onclick="window.print()">🖨 PRINT</button>
+        <a href="/dashboard" class="btn back">⬅  BACK TO DASHBOARD</a>
+    </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter">
+    <input type="text" placeholder="SEARCH..." onkeyup="searchAll(this.value)">
+    <select>
+        <option>DAILY</option>
+        <option>MONTHLY</option>
+        <option>YEARLY</option>
+    </select>
+</div>
+
+<!-- GRID -->
+<div class="grid">
+
+    <!-- EXPIRED -->
+    <div class="box">
+        <h3 class="red">❌ EXPIRED ITEMS</h3>
+        {% for p in expired_products %}
+        <div class="item red">{{ p.name }} - {{ p.expire_date }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- EXPIRING -->
+    <div class="box">
+        <h3 class="orange">⚠ EXPIRING SOON</h3>
+        {% for p in expiring_products %}
+        <div class="item orange">{{ p.name }} - {{ p.expire_date }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- DAMAGED ITEMS -->
+    <div class="box">
+        <h3 class="red">🧨 DAMAGED / REFUNDED ITEMS</h3>
+        {% for d in damaged_items %}
+        <div class="item red">
+            {{ d.name }} - {{ d.reason }} (REFUNDED)
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- RETURNED LOW QUALITY -->
+    <div class="box">
+        <h3 class="orange">📉 LOW QUALITY / RETURNED</h3>
+        {% for r in returned_items %}
+        <div class="item orange">
+            {{ r.name }} - {{ r.reason }}
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- LOW STOCK -->
+    <div class="box">
+        <h3 class="red">📉 LOW STOCK</h3>
+        {% for p in products %}
+        {% if p.stock < 5 %}
+        <div class="item red">{{ p.name }} - {{ p.stock }}</div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- OVER STOCK -->
+    <div class="box">
+        <h3 class="blue">📈 OVER STOCK</h3>
+        {% for p in products %}
+        {% if p.stock > 50 %}
+        <div class="item blue">{{ p.name }} - {{ p.stock }}</div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- FAST SALE -->
+    <div class="box">
+        <h3 class="green">🔥 FAST SELLING</h3>
+        {% for s in fast_selling %}
+        <div class="item green">{{ s.name }} - {{ s.qty }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- SLOW SALE -->
+    <div class="box">
+        <h3 class="orange">🐢 SLOW SELLING</h3>
+        {% for s in slow_selling %}
+        <div class="item orange">{{ s.name }} - {{ s.qty }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- HIGH PROFIT -->
+    <div class="box">
+        <h3 class="green">💰 HIGH PROFIT</h3>
+        {% for p in high_profit %}
+        <div class="item green">{{ p.name }} - {{ p.profit }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- LOW PROFIT -->
+    <div class="box">
+        <h3 class="red">📉 LOW PROFIT</h3>
+        {% for p in low_profit %}
+        <div class="item red">{{ p.name }} - {{ p.profit }}</div>
+        {% endfor %}
+    </div>
+
+    <!-- ALREADY ORDERED -->
+    <div class="box">
+        <h3 class="green">📦 ALREADY ORDERED</h3>
+        {% for o in ordered_items %}
+        <div class="item green">
+            {{ o.name }} - {{ o.status }}
+        </div>
+        {% endfor %}
+    </div>
+
+{% if ordered_items %}
+    {% for o in ordered_items %}
+        <div class="badge">
+            {{ o.product }} - {{ o.qty }}
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="empty">NO ORDERED ITEMS</p>
+{% endif %}
+
+<script>
+
+function searchAll(value){
+    value = value.toLowerCase();
+    document.querySelectorAll(".item").forEach(el=>{
+        el.style.display =
+            el.innerText.toLowerCase().includes(value)
+            ? "block" : "none";
+    });
+}
+
+</script>
+
+</body>
+</html>

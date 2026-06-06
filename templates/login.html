@@ -1,0 +1,228 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>POS LOGIN</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+body{
+    margin:0;
+    height:100vh;
+    font-family:"Segoe UI", Arial;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background: radial-gradient(circle at top,#0f172a,#020617);
+    text-transform:uppercase;
+}
+
+/* ================= BACKGROUND ================= */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#111827);
+    z-index:-3;
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle at top,#3b82f6 0%,transparent 60%);
+    opacity:0.35;
+    z-index:-2;
+}
+
+/* ================= PARTICLES ================= */
+.particle{
+    position:absolute;
+    width:5px;
+    height:5px;
+    background:rgba(59,130,246,0.6);
+    border-radius:50%;
+    bottom:-10px;
+    animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:0;}
+    30%{opacity:1;}
+    100%{transform:translateY(-110vh);opacity:0;}
+}
+
+/* ================= LOGIN BOX ================= */
+.login-box{
+    width:360px;
+    padding:35px;
+    border-radius:20px;
+
+    background:rgba(255,255,255,0.06);
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    box-shadow:0 0 40px rgba(59,130,246,0.2);
+
+    text-align:center;
+
+    animation:fadeIn 1s ease-in;
+    transition:0.3s;
+}
+
+.login-box:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 60px rgba(59,130,246,0.35);
+}
+
+@keyframes fadeIn{
+    from{opacity:0;transform:scale(0.85);}
+    to{opacity:1;transform:scale(1);}
+}
+
+/* ================= TITLE ================= */
+.login-box h2{
+    font-size:22px;
+    font-weight:900;
+
+    background: linear-gradient(90deg,#60a5fa,#3b82f6,#22d3ee);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    margin-bottom:20px;
+
+    animation:glowMove 3s infinite linear;
+}
+
+@keyframes glowMove{
+    0%{filter:drop-shadow(0 0 5px #3b82f6);}
+    50%{filter:drop-shadow(0 0 20px #60a5fa);}
+    100%{filter:drop-shadow(0 0 5px #3b82f6);}
+}
+
+/* ================= INPUT ================= */
+.login-box input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+
+    border:none;
+    border-radius:10px;
+    outline:none;
+
+    background:rgba(255,255,255,0.08);
+    color:white;
+
+    transition:0.3s;
+}
+
+.login-box input:focus{
+    background:rgba(59,130,246,0.15);
+    box-shadow:0 0 10px rgba(59,130,246,0.5);
+}
+
+/* ================= BUTTON ================= */
+.login-box button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+
+    border:none;
+    border-radius:10px;
+
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+    color:white;
+
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    letter-spacing:1px;
+}
+
+.login-box button:hover{
+    transform:translateY(-3px) scale(1.02);
+    box-shadow:0 10px 25px rgba(37,99,235,0.5);
+}
+
+/* ================= NOTE ================= */
+.note{
+    margin-top:15px;
+    font-size:11px;
+    color:#94a3b8;
+}
+
+/* ================= ERROR ================= */
+.error-box{
+    margin-top:12px;
+    padding:10px;
+    border-radius:10px;
+
+    background:rgba(239,68,68,0.15);
+    border:1px solid rgba(239,68,68,0.5);
+    color:#fecaca;
+
+    font-size:13px;
+    font-weight:bold;
+
+    opacity:0;
+    transform:translateY(-10px);
+}
+
+.error-box.show{
+    animation:shakeIn 0.6s ease forwards;
+}
+
+@keyframes shakeIn{
+    0%{opacity:0;transform:translateY(-10px);}
+    30%{opacity:1;transform:translateX(-6px);}
+    50%{transform:translateX(6px);}
+    70%{transform:translateX(-3px);}
+    100%{opacity:1;transform:translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<script>
+for(let i=0;i<30;i++){
+    let p=document.createElement("div");
+    p.className="particle";
+    p.style.left=Math.random()*100+"%";
+    p.style.animationDuration=(5+Math.random()*10)+"s";
+    document.body.appendChild(p);
+}
+</script>
+
+<div class="login-box">
+
+    <h2>🛒 FAMILY SHOPPING POS SYSTEM</h2>
+
+    <form method="POST">
+        <input name="username" placeholder="USERNAME" required>
+        <input name="password" type="password" placeholder="PASSWORD" required>
+        <button type="submit">ENTER STORE</button>
+    </form>
+
+    <div class="note">
+        SMART BILLING • FAST CHECKOUT • SECURE SYSTEM
+    </div>
+
+    {% if error %}
+    <div class="error-box show">
+        ❌ {{ error }}
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>

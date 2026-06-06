@@ -1,0 +1,1535 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>INVENTORY</title>
+
+<style>
+.inventory-title{
+    text-align:left;
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:3px;
+    color:#ffffff;
+    text-transform:uppercase;
+
+    animation:softGlow 5s infinite;
+}
+
+/* Smooth glowing flash */
+@keyframes softGlow{
+
+    0%, 100%{
+        text-shadow:none;
+        opacity:1;
+    }
+
+    50%{
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 16px #60a5fa,
+            0 0 32px #93c5fd;
+        opacity:0.95;
+    }
+}
+/* ================= MODAL BACKDROP ================= */
+/* DARK BACKGROUND OVERLAY */
+body.compare-open::before {
+    content: "";
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9998;
+}
+
+/* BOTTOM PANEL */
+#compareSection{
+    position: fixed;
+    left: 0;
+    bottom: -100%;
+    width: 100%;
+    background: white;
+    z-index: 9999;
+    transition: 0.4s ease;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.3);
+    max-height: 90vh;
+    overflow: auto;
+}
+
+/* OPEN STATE */
+#compareSection.open{
+    bottom: 0;
+}
+
+/* HEADER */
+.compare-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#111827;
+    color:white;
+    padding:12px 15px;
+}
+
+/* BODY */
+.compare-body{
+    padding:15px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.hidden {
+    display: none !important;
+}
+.animated-title{
+
+    font-size:32px;
+    font-weight:800;
+    color:#0f172a;
+    letter-spacing:3px;
+
+    position:relative;
+    display:inline-block;
+
+    /* MAIN ANIMATION */
+    animation: glowPulse 2.5s ease-in-out infinite;
+
+    overflow:hidden;
+}
+
+/* LETTER STYLE */
+.animated-title span{
+
+    display:inline-block;
+
+    animation:
+        letterFloat 2s ease-in-out infinite;
+}
+
+/* LETTER FLOAT */
+@keyframes letterFloat{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-4px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+/* MAIN GLOW */
+@keyframes glowPulse{
+
+    0%{
+        text-shadow:
+            0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+
+    50%{
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 18px #60a5fa,
+            0 0 28px #93c5fd,
+            0 0 40px #bfdbfe;
+
+        transform:scale(1.03);
+    }
+
+    100%{
+        text-shadow:
+            0 0 0px #3b82f6;
+
+        transform:scale(1);
+    }
+}
+
+/* SHINE EFFECT */
+.animated-title::after{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:-80%;
+
+    width:60%;
+    height:100%;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent,
+            rgba(255,255,255,0.8),
+            transparent
+        );
+
+    transform:skewX(-20deg);
+
+    animation:shine 3s infinite;
+}
+
+/* SHINE MOVE */
+@keyframes shine{
+
+    0%{
+        left:-80%;
+    }
+
+    100%{
+        left:140%;
+    }
+}
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial;
+    background:#f4f6f9;
+    text-transform:uppercase;
+}
+
+/* ================= TOP BAR ================= */
+
+.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+/* ================= ANIMATED TITLE ================= */
+
+.animated-title{
+    font-size:32px;
+    font-weight:bold;
+    color:#111827;
+    perspective:1000px;
+}
+
+.animated-title span{
+    display:inline-block;
+    animation:rotateLetter 2s infinite;
+    transform-origin:center;
+}
+
+@keyframes rotateLetter{
+
+    0%{
+        transform:rotateY(0deg);
+        opacity:1;
+    }
+
+    50%{
+        transform:rotateY(180deg);
+        opacity:0.5;
+    }
+
+    100%{
+        transform:rotateY(360deg);
+        opacity:1;
+    }
+}
+
+/* ================= BUTTON AREA ================= */
+
+.top-buttons{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+/* ================= BUTTONS ================= */
+
+.btn{
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.print{
+    background:#10b981;
+}
+
+.back{
+    background:#2563eb;
+}
+
+.edit{
+    background:#3b82f6;
+}
+
+.delete{
+    background:#ef4444;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.box h3{
+    margin:0;
+    color:#6b7280;
+    font-size:14px;
+}
+
+.box h1{
+    margin-top:10px;
+    color:#111827;
+}
+
+/* ================= FILTER ================= */
+
+.filter-box{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.filter-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:10px;
+}
+
+input, select{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #d1d5db;
+    box-sizing:border-box;
+    font-size:14px;
+}
+
+/* ================= TABLE ================= */
+
+.table-box{
+    background:white;
+    border-radius:12px;
+    overflow:auto;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:1200px;
+}
+
+th{
+    background:#111827;
+    color:white;
+    padding:14px;
+    text-align:left;
+    font-size:14px;
+}
+
+td{
+    padding:14px;
+    border-bottom:1px solid #eee;
+    font-size:14px;
+}
+
+tr:hover{
+    background:#f9fafb;
+}
+
+/* ================= IMAGE ================= */
+
+img{
+    width:60px;
+    height:60px;
+    object-fit:cover;
+    border-radius:8px;
+}
+
+/* ================= STOCK ================= */
+
+.stock-low{
+    color:#ef4444;
+    font-weight:bold;
+}
+
+.stock-good{
+    color:#10b981;
+    font-weight:bold;
+}
+
+/* ================= PRICE ================= */
+
+.old{
+    text-decoration:line-through;
+    color:#9ca3af;
+    font-size:12px;
+}
+
+.new{
+    color:#10b981;
+    font-weight:bold;
+}
+
+/* ================= ACTIONS ================= */
+
+.actions{
+    display:flex;
+    gap:5px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+    .filter-grid{
+        grid-template-columns:1fr;
+    }
+
+    .top{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .top-buttons{
+        width:100%;
+    }
+
+    .btn{
+        flex:1;
+        text-align:center;
+    }
+}
+
+/* ================= PRINT ================= */
+
+@media print{
+
+    .top-buttons,
+    .filter-box{
+        display:none;
+    }
+
+    body{
+        background:white;
+    }
+}
+
+</style>
+<script>
+
+/* ================= SOLD MAP ================= */
+
+let soldMap = {{ sold_map | default({}) | tojson | safe }};
+
+/* ================= PRODUCT MAP ================= */
+
+let productMap = {
+
+{% for p in products %}
+
+"{{ p.barcode }}": {
+
+    name: "{{ p.name }}",
+    stock: Number("{{ p.stock }}") || 0
+
+},
+
+{% endfor %}
+
+};
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    let dropdown = document.getElementById("savedReports");
+
+    dropdown.addEventListener("change", function () {
+
+        if (this.value) {
+            loadSelectedReport(this.value);
+        }
+
+    });
+
+    loadReportDropdown();
+});
+
+/* ================= ADD ITEM ================= */
+
+
+
+
+function loadSelectedReport(fileName) {
+
+    fetch("/load_compare_report?file=" + encodeURIComponent(fileName))
+    .then(res => res.json())
+    .then(data => {
+
+        console.log("REPORT:", data);
+
+        let tbody = document.getElementById("compareBody");
+        tbody.innerHTML = "";
+
+        if (!Array.isArray(data)) {
+            console.error("Invalid report format:", data);
+            return;
+        }
+
+        data.forEach(row => {
+
+            tbody.innerHTML += `
+                <tr>
+<td>${row["MONTH"]}</td>
+<td>${row["YEAR"]}</td>
+<td>${row["BARCODE"]}</td>
+<td>${row["PRODUCT"]}</td>
+<td>${row["SYSTEM STOCK"]}</td>
+<td>${row["PHYSICAL"]}</td>
+<td>${row["SOLD"]}</td>
+<td>${row["DAMAGED"]}</td>
+<td>${row["EXPIRED"]}</td>
+<td>${row["AVAILABLE"]}</td>
+<td>${row["MISSING"]}</td>
+<td>${row["EXTRA"]}</td>
+<td>${row["STATUS"]}</td>
+<td>${row["NOTE"]}</td>
+                </tr>
+            `;
+        });
+
+    })
+    .catch(err => {
+        console.error(err);
+        alert("❌ FAILED TO LOAD REPORT");
+    });
+}
+function addCompareItem(){
+
+    let barcode =
+        document
+        .getElementById("compareBarcode")
+        .value
+        .trim();
+
+    if(!productMap[barcode]){
+
+        alert("❌ PRODUCT NOT FOUND");
+        return;
+
+    }
+let existing =
+    document.querySelector(
+        '#compareBody tr[data-barcode="' + barcode + '"]'
+    );
+
+if(existing){
+
+    alert("⚠ ITEM ALREADY ADDED");
+
+    document.getElementById("compareBarcode").value = "";
+    document.getElementById("compareBarcode").focus();
+
+    return;
+}
+    let product = productMap[barcode];
+
+    let month =
+        document.getElementById("compareMonth").value;
+
+    let year =
+        document.getElementById("compareYear").value;
+
+    let physical =
+        Number(
+            document.getElementById("physicalStock").value || 0
+        );
+
+    let damaged =
+        Number(
+            document.getElementById("damagedStock").value || 0
+        );
+
+    let expired =
+        Number(
+            document.getElementById("expiredStock").value || 0
+        );
+
+    let note =
+        document.getElementById("compareNote").value;
+
+    let systemStock =
+        Number(product.stock);
+
+    /* ================= CALCULATIONS ================= */
+
+    let available = physical - damaged - expired;
+
+    if(available < 0){
+        available = 0;
+    }
+
+    let soldQty =
+        Number(soldMap[barcode] || 0);
+
+    if(soldQty < 0){
+        soldQty = 0;
+    }
+
+    let missing =
+        systemStock - available - soldQty;
+
+    if(missing < 0){
+        missing = 0;
+    }
+
+    let extra =
+        available - systemStock;
+
+    if(extra < 0){
+        extra = 0;
+    }
+
+    /* ================= STATUS ================= */
+
+    let status = "MATCHED";
+
+    if(expired > 0){
+
+        status = "EXPIRED";
+
+    }
+    else if(damaged > 0){
+
+        status = "DAMAGED";
+
+    }
+    else if(extra > 0){
+
+        status = "EXTRA";
+
+    }
+    else if(missing > 0){
+
+        status = "MISSING";
+
+    }
+
+    /* ================= ADD ROW ================= */
+
+    document
+    .getElementById("compareBody")
+    .innerHTML += `
+
+
+<tr data-barcode="${barcode}">
+        <td>${month}</td>
+        <td>${year}</td>
+        <td>${barcode}</td>
+        <td>${product.name}</td>
+        <td>${systemStock}</td>
+        <td>${physical}</td>
+        <td>${soldQty}</td>
+        <td>${damaged}</td>
+        <td>${expired}</td>
+        <td>${available}</td>
+        <td>${missing}</td>
+        <td>${extra}</td>
+
+        <td>
+
+            ${
+                status === "MATCHED"
+
+                ? '<span class="stock-good">MATCHED</span>'
+
+                : '<span class="stock-low">' + status + '</span>'
+            }
+
+        </td>
+
+        <td>${note}</td>
+
+    </tr>
+
+    `;
+
+    /* ================= CLEAR INPUTS ================= */
+
+    document.getElementById("compareBarcode").value = "";
+    document.getElementById("physicalStock").value = "";
+    document.getElementById("damagedStock").value = "0";
+    document.getElementById("expiredStock").value = "0";
+    document.getElementById("compareNote").value = "";
+
+    document.getElementById("compareBarcode").focus();
+
+}
+
+/* ================= CLEAR REPORT ================= */
+
+function clearCompare(){
+
+    if(confirm("CLEAR FULL REPORT?")){
+
+        document
+        .getElementById("compareBody")
+        .innerHTML = "";
+
+    }
+
+}
+
+</script>
+<!-- ================= COMPARE SECTION ================= -->
+
+<div id="compareSection" class="modal">
+
+    <div class="modal-content">
+
+
+</button>
+
+    <div class="filter-box">
+
+        <h1 class="inventory-title">
+    INVENTORY STOCK COMPARE SYSTEM
+</h1>
+
+        <div class="filter-grid">
+
+            <div>
+                <label>BARCODE</label>
+                <input type="text" id="compareBarcode" placeholder="SCAN / ENTER BARCODE">
+            </div>
+
+            <div>
+                <label>MONTH</label>
+                <select id="compareMonth">
+                    <option>JANUARY</option>
+                    <option>FEBRUARY</option>
+                    <option>MARCH</option>
+                    <option>APRIL</option>
+                    <option>MAY</option>
+                    <option>JUNE</option>
+                    <option>JULY</option>
+                    <option>AUGUST</option>
+                    <option>SEPTEMBER</option>
+                    <option>OCTOBER</option>
+                    <option>NOVEMBER</option>
+                    <option>DECEMBER</option>
+                </select>
+            </div>
+<br>
+
+<div style="margin-bottom:15px;">
+
+    <select
+        id="savedReports"
+        style="
+            padding:10px;
+            width:350px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        "
+    >
+
+        <option value="">
+            📁 SELECT SAVED REPORT
+        </option>
+
+    </select>
+
+</div>
+            <div>
+                <label>YEAR</label>
+                <input type="number" id="compareYear" value="2026">
+            </div>
+
+            <div>
+                <label>PHYSICAL STOCK</label>
+                <input type="number" id="physicalStock">
+            </div>
+
+        </div>
+
+        <br>
+
+        <div class="filter-grid">
+
+            <div>
+                <label>DAMAGED</label>
+                <input type="number" id="damagedStock" value="0">
+            </div>
+
+            <div>
+                <label>EXPIRED</label>
+                <input type="number" id="expiredStock" value="0">
+            </div>
+
+            <div>
+                <label>NOTES</label>
+                <input type="text" id="compareNote">
+            </div>
+
+            <div></div>
+
+        </div>
+
+        <br>
+
+        <button class="btn edit" onclick="addCompareItem()">➕ ADD COMPARE</button>
+<button
+    class="btn print"
+    onclick="printCompareOnly()"
+>
+    🖨 PRINT COMPARE
+</button>
+<button
+    class="btn back"
+    onclick="saveCompareCSV()"
+>
+    💾 SAVE REPORT
+</button>
+
+        <button class="btn delete" onclick="clearCompare()">🗑 CLEAR</button>
+     <button
+    class="btn delete"
+    onclick="
+        document.getElementById('compareSection').classList.remove('open');
+        document.body.classList.remove('compare-open');
+    "
+>
+    ❌ CLOSE
+
+    </div>
+    </div>
+
+    <div class="table-box" id="comparePrintArea">
+        <table>
+            <thead>
+                <tr>
+                    
+                    <th>MONTH</th>
+                    <th>YEAR</th>
+                    <th>BARCODE</th>
+                    <th>PRODUCT</th>
+                    <th>SYSTEM STOCK</th>
+                    <th>PHYSICAL</th>
+                    <th>SOLD</th>
+                    <th>DAMAGED</th>
+                    <th>EXPIRED</th>
+                    <th>AVAILABLE</th>
+                    <th>MISSING</th>
+                    <th>EXTRA</th>
+                    <th>STATUS</th>
+                    <th>NOTE</th>
+                </tr>
+            </thead>
+
+            <tbody id="compareBody"></tbody>
+        </table>
+    </div>
+
+</div>
+<!-- ================= TOP ================= fer-->
+
+<div class="top">
+
+    <div class="animated-title">
+     INVENTORY MANAGEMENT
+    </div>
+
+<div class="top-buttons">
+
+    <button
+        class="btn print"
+        onclick="window.print()"
+    >
+        🖨 PRINT REPORT
+    </button>
+
+    <a
+        href="/dashboard"
+        class="btn back"
+    >
+        ⬅ BACK TO DASHBOARD
+    </a>
+
+
+<button
+    class="btn edit"
+    onclick="
+        document.getElementById('compareSection').classList.add('open');
+        document.body.classList.add('compare-open');
+    "
+>
+    🧪 INVENTORY STOCK COMPARE
+</button>
+</div>
+
+
+</div>
+
+
+
+
+
+<!-- ================= SUMMARY ================= -->
+
+<div class="summary">
+
+    <div class="box">
+        <h3>TOTAL PRODUCTS</h3>
+        <h1>{{ products|length }}</h1>
+    </div>
+
+    <div class="box">
+        <h3>TOTAL STOCK</h3>
+
+        <h1>
+            {{
+                products
+                | sum(attribute='stock')
+            }}
+        </h1>
+    </div>
+
+    <div class="box">
+        <h3>LOW STOCK ITEMS</h3>
+
+        <h1>
+            {{
+                products
+                | selectattr('stock','lt',5)
+                | list
+                | length
+            }}
+        </h1>
+    </div>
+
+    <div class="box">
+        <h3>INVENTORY VALUE</h3>
+
+        <h1>
+            RS
+            {{
+                (
+                    products
+                    | sum(attribute='cost')
+                )
+            }}
+        </h1>
+    </div>
+
+</div>
+
+<!-- ================= FILTER ================= -->
+
+<div class="filter-box">
+
+    <div class="filter-grid">
+
+        <input
+            type="text"
+            id="search"
+            placeholder="SEARCH PRODUCT..."
+            onkeyup="filterTable()"
+        >
+
+        <select
+            id="stockFilter"
+            onchange="filterTable()"
+        >
+
+            <option value="">ALL STOCK</option>
+            <option value="low">LOW STOCK</option>
+            <option value="good">GOOD STOCK</option>
+
+        </select>
+
+        <select
+            id="unitFilter"
+            onchange="filterTable()"
+        >
+
+            <option value="">ALL UNITS</option>
+            <option value="PCS">PCS</option>
+            <option value="PACKET">PACKET</option>
+            <option value="KG">KG</option>
+            <option value="GRAM">GRAM</option>
+            <option value="BOX">BOX</option>
+            <option value="LITER">LITER</option>
+            <option value="ML">ML</option>
+
+        </select>
+
+        <input
+            type="number"
+            id="minStock"
+            placeholder="MIN STOCK"
+            onkeyup="filterTable()"
+        >
+
+    </div>
+
+</div>
+
+<!-- ================= TABLE ================= -->
+
+<div class="table-box">
+
+<table id="inventoryTable">
+
+<thead>
+
+<tr>
+
+    <th>IMAGE</th>
+    <th>BARCODE</th>
+    <th>PRODUCT</th>
+    <th>COST</th>
+    <th>SELL</th>
+    <th>DISCOUNT</th>
+    <th>FINAL PRICE</th>
+    <th>STOCK</th>
+    <th>UNIT</th>
+    <th>STATUS</th>
+   
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for p in products %}
+
+<tr>
+
+    <td>
+
+        {% if p.image %}
+            <img src="/static/uploads/{{ p.image }}">
+        {% else %}
+            <img src="https://via.placeholder.com/60">
+        {% endif %}
+
+    </td>
+
+    <td>{{ p.barcode }}</td>
+
+    <td>{{ p.name }}</td>
+
+    <td>RS {{ p.cost }}</td>
+
+    <td>
+
+        {% if p.discount > 0 %}
+            <div class="old">
+                RS {{ p.sell }}
+            </div>
+        {% else %}
+            RS {{ p.sell }}
+        {% endif %}
+
+    </td>
+
+    <td>
+        RS {{ p.discount }}
+    </td>
+
+    <td>
+
+        <span class="new">
+            RS {{ p.sell - p.discount }}
+        </span>
+
+    </td>
+
+    <td>{{ p.stock }}</td>
+
+    <td>{{ p.unit }}</td>
+
+    <td>
+
+        {% if p.stock < 5 %}
+
+            <span class="stock-low">
+                LOW STOCK
+            </span>
+
+        {% else %}
+
+            <span class="stock-good">
+                IN STOCK
+            </span>
+
+        {% endif %}
+
+
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<script>
+
+function printCompareOnly() {
+
+    let content =
+        document.getElementById("comparePrintArea").innerHTML;
+
+    let win =
+        window.open("", "", "width=1400,height=900");
+
+    win.document.write(`
+
+        <html>
+
+        <head>
+
+            <title>COMPARE REPORT</title>
+
+            <style>
+
+                body{
+                    font-family:Arial;
+                    padding:20px;
+                    background:white;
+                }
+
+                h2{
+                    text-align:center;
+                    margin-bottom:20px;
+                }
+
+                table{
+                    width:100%;
+                    border-collapse:collapse;
+                }
+
+                th{
+                    background:#111827;
+                    color:white;
+                    padding:10px;
+                    border:1px solid #ccc;
+                    font-size:13px;
+                }
+
+                td{
+                    padding:10px;
+                    border:1px solid #ccc;
+                    text-align:center;
+                    font-size:12px;
+                }
+
+            </style>
+
+        </head>
+
+        <body>
+
+            <h2>
+                INVENTORY STOCK COMPARE REPORT
+            </h2>
+
+            ${content}
+
+        </body>
+
+        </html>
+
+    `);
+
+    win.document.close();
+
+    win.print();
+}
+
+
+
+/* ================= FILTER ================= */
+
+function filterTable(){
+
+    let search =
+        document
+        .getElementById("search")
+        .value
+        .toUpperCase()
+
+    let stockFilter =
+        document
+        .getElementById("stockFilter")
+        .value
+
+    let unitFilter =
+        document
+        .getElementById("unitFilter")
+        .value
+
+    let minStock =
+        Number(
+            document
+            .getElementById("minStock")
+            .value || 0
+        )
+
+    let table =
+        document.getElementById("inventoryTable")
+
+    let tr =
+        table.getElementsByTagName("tr")
+
+    for(let i=1;i<tr.length;i++){
+
+        let tdName =
+            tr[i].getElementsByTagName("td")[2]
+
+        let tdStock =
+            tr[i].getElementsByTagName("td")[7]
+
+        let tdUnit =
+            tr[i].getElementsByTagName("td")[8]
+
+        if(tdName){
+
+            let name =
+                tdName.innerText.toUpperCase()
+
+            let stock =
+                Number(tdStock.innerText)
+
+            let unit =
+                tdUnit.innerText.toUpperCase()
+
+            let show = true
+
+            if(!name.includes(search)){
+                show = false
+            }
+
+            if(stockFilter === "low" && stock >= 5){
+                show = false
+            }
+
+            if(stockFilter === "good" && stock < 5){
+                show = false
+            }
+
+            if(unitFilter && unit !== unitFilter){
+                show = false
+            }
+
+            if(stock < minStock){
+                show = false
+            }
+
+            tr[i].style.display =
+                show ? "" : "none"
+        }
+    }
+}
+
+/* ================= LETTER DELAY ================= */
+
+document
+.querySelectorAll(".animated-title span")
+.forEach((span,index)=>{
+
+    span.style.animationDelay =
+        `${index * 0.08}s`;
+
+});
+</script>
+
+</body>
+<script>
+
+/* ================= PRODUCT MAP ================= */
+
+let products = {
+
+{% for p in products %}
+
+"{{ p.barcode }}": {
+
+    name: "{{ p.name }}",
+
+    stock: Number("{{ p.stock }}") || 0
+
+},
+
+{% endfor %}
+
+};
+
+
+/* ================= CLEAR REPORT ================= */
+function clearCompare(){
+
+    if(confirm("CLEAR FULL REPORT?")){
+
+        compareItems = [];
+        document.getElementById("compareBody").innerHTML = "";
+
+    }
+}
+
+
+/* ================= TOGGLE SECTION ================= */
+
+function toggleCompareSection() {
+
+    const section = document.getElementById('compareSection');
+
+    if (!section) {
+        console.error("compareSection NOT FOUND");
+        return;
+    }
+
+    section.classList.toggle('hidden');
+}
+
+
+
+
+
+
+
+
+function openCompare() {
+    document.getElementById("compareSection").classList.add("show");
+}
+
+function closeCompare() {
+    document.getElementById("compareSection").classList.remove("show");
+}
+let popup = document.getElementById("compareSection");
+let header = document.getElementById("dragHeader");
+
+let isDragging = false;
+let offsetX = 0;
+let offsetY = 0;
+
+header.addEventListener("mousedown", function(e){
+    isDragging = true;
+    offsetX = e.clientX - popup.offsetLeft;
+    offsetY = e.clientY - popup.offsetTop;
+});
+
+document.addEventListener("mousemove", function(e){
+    if(isDragging){
+        popup.style.left = (e.clientX - offsetX) + "px";
+        popup.style.top = (e.clientY - offsetY) + "px";
+    }
+});
+
+document.addEventListener("mouseup", function(){
+    isDragging = false;
+});
+
+
+
+
+
+function saveCompareCSV(){
+
+    let rows =
+        document.querySelectorAll("#compareBody tr");
+
+    if(rows.length === 0){
+
+        alert("❌ NO DATA");
+        return;
+    }
+
+    let csv = [];
+
+    csv.push(
+        [
+            "MONTH",
+            "YEAR",
+            "BARCODE",
+            "PRODUCT",
+            "SYSTEM STOCK",
+            "PHYSICAL",
+            "SOLD",
+            "DAMAGED",
+            "EXPIRED",
+            "AVAILABLE",
+            "MISSING",
+            "EXTRA",
+            "STATUS",
+            "NOTE"
+        ].join(",")
+    );
+
+    rows.forEach(row => {
+
+        let cols = row.querySelectorAll("td");
+
+        let data = [];
+
+        cols.forEach((col,index) => {
+
+            if(index < 14){
+
+                data.push(
+                    '"' + col.innerText.trim() + '"'
+                );
+            }
+
+        });
+
+        csv.push(data.join(","));
+
+    });
+
+    fetch("/save_compare_report", {
+
+        method:"POST",
+
+        headers:{
+            "Content-Type":"application/json"
+        },
+
+        body:JSON.stringify({
+            csv: csv.join("\n")
+        })
+
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        alert(data.message);
+
+    })
+    .catch(err => {
+
+        console.log(err);
+
+        alert("❌ SAVE FAILED");
+
+    });
+
+}
+window.addEventListener("DOMContentLoaded", function () {
+
+    const dropdown = document.getElementById("savedReports");
+
+    if (!dropdown) {
+        console.error("savedReports not found");
+        return;
+    }
+
+    dropdown.addEventListener("change", function () {
+
+        let file = this.value;
+        if (!file) return;
+
+        loadSelectedReport(file);
+    });
+
+    loadReportDropdown();
+});
+function loadReportDropdown() {
+
+    fetch("/get_compare_reports")
+    .then(res => res.json())
+    .then(files => {
+
+        console.log("FILES:", files);
+
+        let dropdown = document.getElementById("savedReports");
+
+        dropdown.innerHTML = `<option value="">📁 SELECT REPORT</option>`;
+
+        if (!Array.isArray(files)) {
+            console.error("Invalid response:", files);
+            return;
+        }
+
+        files.forEach(file => {
+
+            let option = document.createElement("option");
+            option.value = file;
+            option.textContent = file;
+
+            dropdown.appendChild(option);
+        });
+
+    })
+    .catch(err => {
+        console.error("LOAD ERROR:", err);
+        alert("❌ FAILED TO LOAD REPORT LIST");
+    });
+}
+document.getElementById("savedReports").addEventListener("change", function () {
+
+    let file = this.value;
+
+    if (!file) return;
+
+    loadSelectedReport(file);
+});
+</script>
+
+</body>
+
+</html>

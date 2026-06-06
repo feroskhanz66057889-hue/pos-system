@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>Sales Reports</title>
+
+<style>
+select[name="filter_type"] {
+    color: black;
+    font-weight: bold;
+    background: white;
+}
+
+select[name="filter_type"] option {
+    color: black;
+}
+
+.filter-box select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    color: #111;          /* black text */
+    background: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* dropdown items */
+.filter-box select option {
+    color: #111;
+}
+
+
+body{
+    font-family:Arial;
+    background:#f3f4f6;
+    margin:0;
+    padding:20px;
+    text-transform:uppercase;
+
+    /* PAGE FADE LIKE POS */
+    animation:fadeBody 1s ease-in;
+}
+
+@keyframes fadeBody{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* ================= TOP BAR ================= */
+
+.top-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+/* ================= BACK BUTTON ================= */
+
+.back-btn{
+    display:inline-block;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.back-btn:hover{
+    background:#1d4ed8;
+    transform:translateY(-2px);
+}
+
+/* ================= POS STYLE TITLE (UPDATED) ================= */
+
+.animated-report-title{
+    font-size:32px;
+    font-weight:800;
+    color:#0f172a;
+    letter-spacing:2px;
+
+    position:relative;
+    display:inline-block;
+    overflow:hidden;
+
+    /* GLOW ANIMATION */
+    animation:glowPulse 2.5s ease-in-out infinite;
+}
+
+/* GLOW */
+@keyframes glowPulse{
+    0%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+    50%{
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 18px #60a5fa,
+            0 0 28px #93c5fd,
+            0 0 40px #bfdbfe;
+        transform:scale(1.03);
+    }
+    100%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+}
+
+/* SHINE EFFECT */
+.animated-report-title::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-80%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.8),
+        transparent
+    );
+    transform:skewX(-20deg);
+    animation:shine 3s linear infinite;
+}
+
+@keyframes shine{
+    0%{left:-80%;}
+    100%{left:140%;}
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    width:100%;
+}
+
+/* FILTER */
+.filter-box{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.filter-box form{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.filter-box select,
+.filter-box input,
+.filter-box button{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    font-size:14px;
+}
+
+.filter-box button{
+    background:#111827;
+    color:white;
+    border:none;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.filter-box button:hover{
+    opacity:0.9;
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    padding:20px;
+    border-radius:12px;
+    color:white;
+    font-weight:bold;
+    font-size:18px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.card:nth-child(1){
+    background:linear-gradient(90deg,#2563eb,#3b82f6);
+}
+
+.card:nth-child(2){
+    background:linear-gradient(90deg,#10b981,#22c55e);
+}
+
+.card:nth-child(3){
+    background:linear-gradient(90deg,#f59e0b,#f97316);
+}
+
+/* TABLE */
+.table-wrapper{
+    background:white;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.05);
+    overflow:auto;
+    max-height:650px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:1100px;
+    font-size:13px;
+}
+
+th{
+    position:sticky;
+    top:0;
+    background:#111827;
+    color:white;
+    padding:12px;
+    z-index:5;
+}
+
+td{
+    padding:10px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+    color:#374151;
+}
+
+tr:hover{
+    background:#f9fafb;
+}
+
+/* DISCOUNT */
+.disc{
+    color:#dc2626;
+    font-weight:bold;
+}
+
+/* ITEMS */
+.item-badge{
+    display:inline-block;
+    padding:4px 7px;
+    margin:2px;
+    background:#f3f4f6;
+    border-radius:6px;
+    font-size:11px;
+}
+
+/* REFUND */
+.refunded{
+    color:#b91c1c;
+    font-weight:bold;
+    font-size:12px;
+}
+
+/* PRINT */
+@media print{
+    .filter-box,
+    .back-btn{
+        display:none;
+    }
+
+    body{
+        padding:0;
+        background:white;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="main">
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+
+        <div class="animated-report-title">
+            SALES REPORT
+        </div>
+
+        <a href="/dashboard" class="back-btn">
+            ⬅ BACK TO DASHBOARD
+        </a>
+
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-box">
+
+        <form method="GET">
+
+<select name="filter_type">
+    <option value="daily">Daily</option>
+    <option value="weekly">Weekly</option>
+    <option value="monthly">Monthly</option>
+    <option value="yearly">Yearly</option>
+    <option value="range">Date Range</option>
+</select>
+
+            <input type="date" name="from_date">
+            <input type="date" name="to_date">
+
+            <button type="submit">FILTER</button>
+            <button type="button" onclick="window.print()">PRINT</button>
+
+        </form>
+
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+
+        <div class="card">
+            💰 SALES: Rs {{ total_sales }}
+        </div>
+
+        <div class="card">
+            📈 PROFIT: Rs {{ total_profit }}
+        </div>
+
+        <div class="card">
+            🧾 BILLS: {{ sales|length }}
+        </div>
+
+    </div>
+
+
+    <!-- TABLE -->
+    <div class="table-wrapper">
+
+        <table>
+
+            <tr>
+                <th>ID</th>
+                <th>DATE</th>
+                <th>GROSS</th>
+                <th>ITEM DISC</th>
+                <th>BILL DISC</th>
+                <th>TOTAL DISC</th>
+                <th>TOTAL</th>
+                <th>PROFIT</th> 
+                <th>STATUS</th>
+                <th>ITEMS</th>
+            </tr>
+
+            {% for s in sales %}
+            <tr>
+
+                <td>{{ s.id }}</td>
+                <td>{{ s.date }}</td>
+
+                <td>Rs {{ "%.2f"|format(s.gross|float) }}</td>
+                <td class="disc">-{{ "%.2f"|format(s.item_discount|float) }}</td>
+                <td class="disc">-{{ "%.2f"|format(s.bill_discount|float) }}</td>
+                <td class="disc">{{ "%.2f"|format((s.item_discount|float)+(s.bill_discount|float)) }}</td>
+
+                <td><b>Rs {{ "%.2f"|format(s.total|float) }}</b></td>
+                <td>Rs {{ "%.2f"|format(s.profit|float) }}</td>
+
+                <td>
+                    {% if s.refund_status == "REFUNDED" %}
+                        <span class="refunded">❌ REFUNDED</span>
+                    {% else %}
+                        —
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% for item in s.items_list %}
+                        <span class="item-badge">{{ item.name }} x{{ item.qty }}</span>
+                    {% endfor %}
+                </td>
+
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+<script>
+
+const filter = document.querySelector('[name="filter_type"]');
+const fromDate = document.querySelector('[name="from_date"]');
+const toDate = document.querySelector('[name="to_date"]');
+
+function toggleDates(){
+
+    if(filter.value === "range"){
+        fromDate.style.display = "block";
+        toDate.style.display = "block";
+    }else{
+        fromDate.style.display = "none";
+        toDate.style.display = "none";
+    }
+}
+
+filter.addEventListener("change", toggleDates);
+
+toggleDates();
+
+</script>
+</body>
+</html>

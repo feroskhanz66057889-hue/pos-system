@@ -1,0 +1,1321 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+    <title>EXPIRD-ITEMS REPORT</title>
+
+<style>
+.expiry-wrapper{
+    margin-top:20px;
+    background:#fff;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.expiry-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.expiry-header h2{
+    margin:0;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.print-btn{
+    background:#111827;
+    color:#fff;
+    padding:8px 14px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.print-btn:hover{
+    background:#374151;
+}
+
+.table-box{
+    max-height:200px;
+    overflow-y:auto;
+    margin-top:10px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th, td{
+    padding:8px;
+    text-align:left;
+    border-bottom:1px solid #eee;
+    font-size:13px;
+}
+
+th{
+    background:#f3f4f6;
+}
+
+.red{
+    color:red;
+    font-weight:bold;
+}
+.expiry-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    font-size:13px;
+}
+
+.expiry-table th{
+    background:#111827;
+    color:white;
+    padding:10px;
+    text-align:left;
+}
+
+.expiry-table td{
+    padding:8px;
+    border-bottom:1px solid #e5e7eb;
+}
+
+.expiry-table tr:hover{
+    background:#f3f4f6;
+}
+
+/* RED COLOR FOR EXPIRED */
+.danger{
+    color:#dc2626;
+    font-weight:bold;
+}
+.top-summary-bar{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    background:#111827;
+    padding:12px 15px;
+    border-radius:12px;
+    margin-bottom:20px;
+    color:white;
+}
+
+.top-item{
+    font-size:13px;
+    font-weight:bold;
+    background:rgba(255,255,255,0.08);
+    padding:8px 12px;
+    border-radius:8px;
+}
+
+.top-item span{
+    margin-left:6px;
+    color:#fbbf24;
+    font-size:14px;
+}
+
+.print-btn{
+    background:#16a34a;
+    color:white;
+    border:none;
+    padding:10px 14px;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    white-space:nowrap;
+}
+
+.print-btn:hover{
+    background:#15803d;
+    transform:scale(1.05);
+}
+.expired-item{
+    color:#dc2626;   /* RED */
+    font-weight:bold;
+    margin:6px 0;
+    padding:6px 10px;
+    border-left:4px solid #dc2626;
+    background:#fef2f2;
+    border-radius:6px;
+}
+
+.print-btn{
+    background:#16a34a;
+    color:white;
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-bottom:15px;
+    transition:0.3s;
+}
+
+.print-btn:hover{
+    background:#15803d;
+    transform:scale(1.05);
+}
+
+/* PRINT ONLY THIS AREA */
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #expiry-print-area,
+    #expiry-print-area * {
+        visibility: visible;
+    }
+
+    #expiry-print-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+
+    .print-btn{
+        display:none;
+    }
+
+    .sidebar,
+    .cards,
+    .grid{
+        display:none !important;
+    }
+}
+
+
+
+.dashboard-card p{
+    padding:6px 8px;
+    border-bottom:1px dashed #e5e7eb;
+}
+
+.dashboard-card p:last-child{
+    border-bottom:none;
+}
+/* DASHBOARD SCROLL CARDS */
+
+.dashboard-card,
+.section{
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.10);
+    transition:0.3s;
+}
+
+/* EXPIRED + EXPIRING */
+
+.dashboard-card{
+    height:220px;
+    overflow-y:auto;
+}
+
+/* PRODUCTS / SALES / LOW STOCK / RECENT SALES */
+
+.section{
+    height:260px;
+    overflow-y:auto;
+}
+
+/* HOVER EFFECT */
+
+.dashboard-card:hover,
+.section:hover{
+    transform:translateY(-4px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* SCROLLBAR */
+
+.dashboard-card::-webkit-scrollbar,
+.section::-webkit-scrollbar{
+    width:8px;
+}
+
+.dashboard-card::-webkit-scrollbar-track,
+.section::-webkit-scrollbar-track{
+    background:#f1f1f1;
+    border-radius:10px;
+}
+
+.dashboard-card::-webkit-scrollbar-thumb,
+.section::-webkit-scrollbar-thumb{
+    background:#888;
+    border-radius:10px;
+}
+
+.dashboard-card::-webkit-scrollbar-thumb:hover,
+.section::-webkit-scrollbar-thumb:hover{
+    background:#555;
+}
+
+/* USER STATS BAR */
+
+.user-stats-bar{
+    background:linear-gradient(90deg,#1e3c72,#2a5298);
+    color:white;
+    padding:12px;
+    margin-bottom:20px;
+    border-radius:10px;
+    text-align:center;
+    font-weight:bold;
+    font-size:15px;
+}
+
+/* SUMMARY CARDS */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card h3{
+    margin:0;
+    color:#374151;
+    font-size:18px;
+}
+
+.card p{
+    font-size:32px;
+    font-weight:bold;
+    margin-top:15px;
+    color:#111827;
+}
+
+/* GRID */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+/* BADGES */
+
+.badge{
+    display:inline-block;
+    padding:6px 10px;
+    margin:4px;
+    background:#e5e7eb;
+    border-radius:8px;
+    font-size:12px;
+}
+
+.badge:hover{
+    background:#2563eb;
+    color:white;
+}
+
+/* LOW STOCK */
+
+.low-stock{
+    color:#dc2626;
+    font-weight:bold;
+    margin:6px 0;
+}
+
+/* EMPTY TEXT */
+
+.empty{
+    color:#888;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .sidebar{
+        position:relative;
+        width:auto;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+.scroll-card{
+    max-height:180px;
+    overflow-y:auto;
+}
+.dashboard-card{
+    height:180px;
+    overflow-y:auto;
+}
+.dashboard-card{
+    background:#fff;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+
+    height:220px;      /* fixed height */
+    overflow-y:auto;   /* scrollbar */
+}
+
+/* Nice scrollbar */
+.dashboard-card::-webkit-scrollbar{
+    width:8px;
+}
+
+.dashboard-card::-webkit-scrollbar-track{
+    background:#f1f1f1;
+    border-radius:10px;
+}
+
+.dashboard-card::-webkit-scrollbar-thumb{
+    background:#888;
+    border-radius:10px;
+}
+
+.dashboard-card::-webkit-scrollbar-thumb:hover{
+    background:#555;
+}
+.user-stats-bar {
+    background: linear-gradient(90deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 12px 20px;
+    margin: 15px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+.user-stats-bar {
+    text-align: center;
+}
+.dashboard-card{
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.dashboard-card h3{
+    margin-top:0;
+    margin-bottom:15px;
+    color:#333;
+    font-size:20px;
+    font-weight:bold;
+}
+
+.dashboard-card p{
+    margin:6px 0;
+    color:#555;
+    font-size:14px;
+    line-height:1.6;
+}
+
+.sidebar-card{
+    background:#fff;
+    padding:15px;
+    border-radius:12px;
+    margin-top:15px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.sidebar-number{
+    font-size:32px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+.sidebar-stat{
+    margin-top:8px;
+    font-weight:bold;
+}
+
+
+
+
+
+
+.sidebar-card {
+    background: rgba(255, 255, 255, 0.15);
+    color: #1f2937;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 16px;
+}
+
+.sidebar-card h3 {
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+/* ================= USER PANEL ================= */
+.online {
+    color: #22c55e;
+    font-weight: bold;
+}
+
+.offline {
+    color: #9ca3af;
+}
+.user-panel{
+    background:#1f2937;
+    border:1px solid #374151;
+    border-radius:12px;
+    padding:12px;
+    margin-bottom:20px;
+    color:white;
+
+    animation:fadeUp 0.7s ease;
+}
+
+.user-panel div{
+    margin:6px 0;
+    font-size:13px;
+    font-weight:700;
+}
+
+.user-panel div:first-child{
+    color:#22c55e;
+}
+
+.user-panel div:nth-child(2){
+    color:#fbbf24;
+}
+
+.user-panel div:nth-child(3){
+    color:#60a5fa;
+    font-size:12px;
+}
+
+
+.top-bar{
+    margin-left:260px;
+   }
+
+.pos-btn{
+    display:inline-block;
+    padding:14px 20px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:800;
+    color:white;
+
+    background:linear-gradient(135deg,#f97316,#ef4444);
+
+    box-shadow:0 10px 25px rgba(239,68,68,0.35);
+
+    position:relative;
+    overflow:hidden;
+
+    transition:0.4s;
+}
+
+/* SLIDE LIGHT EFFECT */
+.pos-btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+
+    width:60%;
+    height:100%;
+
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.5),
+        transparent
+    );
+
+    transform:skewX(-20deg);
+    transition:0.5s;
+}
+
+.pos-btn:hover::before{
+    left:140%;
+}
+
+/* HOVER EFFECT */
+.pos-btn:hover{
+    transform:translateY(-4px) scale(1.05);
+    box-shadow:0 18px 40px rgba(239,68,68,0.5);
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+/* ================= BODY ================= */
+
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial;
+    background:#f4f6f9;
+    text-transform:uppercase;
+
+    animation:appStart 0.7s ease;
+}
+
+@keyframes appStart{
+    from{
+        opacity:0;
+        transform:scale(0.98);
+        filter:blur(6px);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+        filter:blur(0);
+    }
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+    width:240px;
+    height:100vh;
+    background:#111827;
+    position:fixed;
+    left:0;
+    top:0;
+    color:white;
+    padding:20px;
+    overflow-y:auto;
+
+    animation:slideLeft 0.6s ease;
+}
+
+@keyframes slideLeft{
+    from{
+        transform:translateX(-100%);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+/* ================= SIDEBAR TITLE ================= */
+
+.sidebar h2{
+    color:whitesmoke;
+    margin-bottom:20px;
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:2px;
+
+    position:relative;
+    display:inline-block;
+
+    animation:glowPulse 2.5s ease-in-out infinite;
+}
+
+/* GLOW ANIMATION */
+
+@keyframes glowPulse{
+
+    0%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+
+    50%{
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 18px #60a5fa,
+            0 0 28px #93c5fd;
+        transform:scale(1.03);
+    }
+
+    100%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+}
+
+/* SHINE EFFECT */
+
+.sidebar h2::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-80%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.7),
+        transparent
+    );
+
+    transform:skewX(-20deg);
+
+    animation:shine 3s infinite;
+}
+
+@keyframes shine{
+    0%{
+        left:-80%;
+    }
+
+    100%{
+        left:140%;
+    }
+}
+
+/* ================= SIDEBAR LINKS ================= */
+
+.sidebar a{
+    display:block;
+    color:white;
+    padding:12px;
+    text-decoration:none;
+    margin-top:10px;
+    border-radius:8px;
+
+    transition:0.3s ease;
+
+    animation:fadeMenu 0.6s ease;
+}
+
+@keyframes fadeMenu{
+    from{
+        opacity:0;
+        transform:translateX(-20px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+.sidebar a:hover{
+    background:#374151;
+    transform:translateX(8px);
+    box-shadow:0 0 14px rgba(59,130,246,0.35);
+}
+
+/* ================= MAIN ================= */
+
+.main{
+    margin-left:260px;
+    padding:20px;
+
+    animation:fadeUp 0.7s ease;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= DASHBOARD TITLE ================= */
+
+.title{
+    font-size:30px;
+    font-weight:800;
+    color:#111827;
+    margin-bottom:25px;
+    letter-spacing:3px;
+
+    position:relative;
+    display:inline-block;
+
+    animation:glowPulse 2.5s ease-in-out infinite;
+}
+
+.title::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-80%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.7),
+        transparent
+    );
+
+    transform:skewX(-20deg);
+
+    animation:shine 3s infinite;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+
+    transition:0.3s ease;
+
+    animation:cardIn 0.6s ease;
+}
+
+@keyframes cardIn{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.card:hover{
+    transform:translateY(-8px) scale(1.02);
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.15),
+        0 0 15px rgba(59,130,246,0.15);
+}
+
+.card h3{
+    margin-top:0;
+    color:#374151;
+}
+
+.card p{
+    font-size:26px;
+    font-weight:bold;
+    color:#111827;
+
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0.7;
+    }
+
+    100%{
+        opacity:1;
+    }
+}
+
+/* ================= GRID ================= */
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+    margin-top:20px;
+}
+
+/* ================= SECTION ================= */
+
+.section{
+    background:white;
+    padding:18px;
+    border-radius:14px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.08);
+
+    transition:0.3s ease;
+
+    animation:fadeUp 0.7s ease;
+}
+
+.section:hover{
+    transform:translateY(-5px);
+
+    box-shadow:
+        0 10px 20px rgba(0,0,0,0.12),
+        0 0 14px rgba(59,130,246,0.12);
+}
+
+.section h2{
+    margin-top:0;
+    color:#111827;
+}
+
+/* ================= BADGES ================= */
+
+.badge{
+    display:inline-block;
+    padding:7px 12px;
+    margin:4px;
+    background:#e5e7eb;
+    border-radius:8px;
+    font-size:12px;
+
+    transition:0.25s;
+}
+
+.badge:hover{
+    transform:scale(1.08);
+    background:#2563eb;
+    color:white;
+}
+
+/* ================= LOW STOCK ================= */
+
+.low-stock{
+    color:#dc2626;
+    font-weight:bold;
+    margin:6px 0;
+
+    animation:blink 1.2s infinite;
+}
+
+@keyframes blink{
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0.5;
+    }
+
+    100%{
+        opacity:1;
+    }
+}
+
+/* ================= EMPTY ================= */
+
+.empty{
+    color:#888;
+}
+
+/* ================= SIDEBAR EXPIRY ================= */
+
+.sidebar-expiry{
+    margin-top:20px;
+    background:#1f2937;
+    padding:12px;
+    border-radius:12px;
+    border:1px solid #374151;
+
+    animation:fadeUp 0.7s ease;
+}
+
+.expiry-header h3{
+    color:#fbbf24;
+    font-size:14px;
+}
+
+.expiry-item{
+    background:#111827;
+    padding:10px;
+    border-radius:8px;
+    margin-bottom:10px;
+
+    transition:0.3s;
+
+    animation:fadeUp 0.8s ease;
+}
+
+.expiry-item:hover{
+    transform:scale(1.03);
+}
+
+.expiry-name{
+    color:white;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.expiry-date{
+    color:#fca5a5;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.expiry-empty{
+    color:#d1d5db;
+    text-align:center;
+    font-size:12px;
+    padding:10px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:900px){
+
+    .sidebar{
+        position:relative;
+        width:auto;
+        height:auto;
+    }
+
+    .main{
+        margin-left:0;
+    }
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
+/* ================= SMOOTH SCROLL ================= */
+
+html{
+    scroll-behavior:smooth;
+}
+
+</style>
+
+</head>
+
+
+<body>
+<span class="online">🟢 Online</span>
+<span class="offline">⚫ Offline</span>
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+<h2>🛒 POS SYSTEM</h2>
+
+<div class="user-panel">
+    <div>👤 {{ session.get('username', 'Guest') }}</div>
+    <div>🔑 {{ session.get('role', 'User') }}</div>
+    <div>📅 {{ today }}</div>
+    
+</div>
+
+   <a href="/pos" class="pos-btn">🧾 ENTER NEW SALE</a>
+
+    <a href="/admin/control">Admin Control Panel</a>
+
+    <a href="/products">📦 ADD NEW Products</a>
+
+   <a href="/order_management">📦 ORDER MANAGEMENT</a>
+
+    <a href="/inventory">📊 Inventory - Audit</a>
+
+    <a href="/reports">📈 SALE reports</a>
+
+    <a href="/sales_transaction_report" class="menu-btn">📊 SALE SUMMARY REP...</a>
+
+    <a href="/refund_reports">↩ Refunds Report</a>
+
+    <a href="/inventory_report">📊 ITEMS FULL RECORDS</a>
+
+    <a href="/about">📘 ABOUT / HELP SYSTEM</a>
+
+    <a href="/logout"> 🚪 Logout...</a>
+
+    <!-- ================= EXPIRED ================= -->
+
+
+
+    <!-- ================= EXPIRING ================= -->
+
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <div class="title">
+        📊 WELCOME TO POS DASHBOARD
+    </div>
+<div class="user-stats-bar">
+    👥 Total Users: {{ total_users }}
+    &nbsp; | &nbsp;
+    🟢 Online: {{ online_users }}
+    &nbsp; | &nbsp;
+    🔴 Offline: {{ offline_users }}
+</div>
+    <!-- ================= CARDS ================= -->
+
+<div class="top-summary-bar">
+
+    <div class="top-item">📦 PRODUCTS <span>{{ products }}</span></div>
+
+    <div class="top-item">🧾 SALES <span>{{ sales }}</span></div>
+
+    <div class="top-item">💰 TOTAL <span>RS {{ total_sales }}</span></div>
+
+    <div class="top-item">📈 PROFIT <span>RS {{ total_profit }}</span></div>
+
+ 
+</div>
+    <button onclick="printExpiry()" class="print-btn">
+    🖨️ PRINT EXPIRY REPORT
+</button>
+<div id="expiry-print-area">
+
+<!-- EXPIRED & EXPIRING PRODUCTS -->
+<div class="expiry-wrapper">
+
+    <!-- ================= EXPIRED ================= -->
+    <div class="expiry-header">
+        <h2>🔴 EXPIRED PRODUCTS</h2>
+      
+    </div>
+
+    <div class="table-box" id="expiredBox">
+        <table>
+<tr>
+    <th>ITEM NAME</th>
+    <th>EXPIRY DATE</th>
+    <th>AVAILABLE QTY</th>
+    <th>UNIT</th>
+    <th>COST PRICE</th>
+    <th>TOTAL COST</th>
+    <th>SUPPLIER NAME</th>
+    <th>MOBILE NUMBER</th>
+    <th>PHONE NO</th>
+</tr>
+
+            {% for p in expired_products %}
+<tr>
+    <td class="red">{{ p.name }}</td>
+    <td>{{ p.expire_date }}</td>
+    <td>{{ p.qty }}</td>
+    <td>{{ p.unit }}</td>
+
+    <td>{{ p.cost }}</td>
+    <td>{{ p.total_cost }}</td>
+
+    <td>{{ p.supplier_name }}</td>
+    <td>{{ p.supplier_mobile }}</td>
+    <td>{{ p.supplier_tel }}</td>
+</tr>
+            {% endfor %}
+        </table>
+    </div>
+
+
+    <!-- ================= EXPIRING SOON ================= -->
+    <div class="expiry-header" style="margin-top:20px;">
+        <h2>🟠 EXPIRING SOON</h2>
+       
+    </div>
+
+    <div class="table-box">
+        <table>
+<tr>
+    <th>ITEM NAME</th>
+    <th>EXPIRY DATE</th>
+    <th>AVAILABLE QTY</th>
+    <th>UNIT</th>
+    <th>COST PRICE</th>
+    <th>TOTAL COST</th>
+    <th>SUPPLIER NAME</th>
+    <th>MOBILE NUMBER</th>
+    <th>PHONE NO</th>
+</tr>
+
+            {% for p in expiring_products %}
+<tr>
+    <td class="orange">{{ p.name }}</td>
+    <td>{{ p.expire_date }}</td>
+    <td>{{ p.qty }}</td>
+    <td>{{ p.unit }}</td>
+
+    <td>{{ p.cost }}</td>
+    <td>{{ p.total_cost }}</td>
+
+    <td>{{ p.supplier_name }}</td>
+    <td>{{ p.supplier_mobile }}</td>
+    <td>{{ p.supplier_tel }}</td>
+</tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+    <!-- ================= GRID ================= -->
+
+    <div class="grid">
+
+        <!-- PRODUCTS -->
+
+        <div class="section">
+
+            <h2>📦 PRODUCTS</h2>
+
+            {% if product_names %}
+
+                {% for p in product_names %}
+
+                    <span class="badge">
+                        {{ p }}
+                    </span>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty">
+                    NO PRODUCTS
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- SALES -->
+
+        <div class="section">
+
+            <h2>🧾 SALES ITEMS</h2>
+
+            {% if sales_items %}
+
+                {% for s in sales_items %}
+
+                    <span class="badge">
+                        {{ s }}
+                    </span>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty">
+                    NO SALES
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- LOW STOCK -->
+
+        <div class="section">
+
+            <h2>⚠ LOW STOCK</h2>
+
+            {% if low_stock %}
+
+                {% for item in low_stock %}
+
+                    <div class="low-stock">
+                        {{ item.name }}
+                        ({{ item.stock }})
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty">
+                    ALL GOOD
+                </p>
+
+            {% endif %}
+
+        </div>
+
+        <!-- RECENT SALES -->
+
+        <div class="section">
+
+            <h2>🧾 RECENT SALES</h2>
+
+            {% if recent_sales %}
+
+                {% for s in recent_sales %}
+
+                    <p>
+                        #{{ s.id }}
+                        - RS {{ s.total }}
+                    </p>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty">
+                    NO SALES
+                </p>
+
+            {% endif %}
+
+        </div>
+
+</div>
+</div>
+<script>
+function printExpired(){
+    var printContent = document.getElementById("expiredBox").innerHTML;
+    var win = window.open("");
+
+    win.document.write(`
+        <html>
+        <head>
+        <title>Expired Products</title>
+        <style>
+            table{width:100%;border-collapse:collapse;}
+            th,td{border:1px solid #000;padding:6px;text-align:left;}
+            th{background:#ddd;}
+            .red{color:red;font-weight:bold;}
+        </style>
+        </head>
+        <body>
+        <h2>EXPIRED PRODUCTS REPORT</h2>
+        ${printContent}
+        </body>
+        </html>
+    `);
+
+    win.print();
+    win.close();
+}
+</script>
+<script>
+
+function printExpiry(){
+    window.print();
+}
+</script>
+</body>
+</html>

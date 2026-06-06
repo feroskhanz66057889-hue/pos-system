@@ -1,0 +1,474 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<title>ORDER MANAGEMENT</title>
+
+<style>
+.title{
+    font-size:28px;
+    font-weight:800;
+    color:#0f172a;
+    letter-spacing:2px;
+
+    position:relative;
+    display:inline-block;
+
+    /* glowing animation */
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* MAIN GLOW */
+@keyframes glowPulse{
+    0%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+    50%{
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 18px #60a5fa,
+            0 0 28px #93c5fd;
+        transform:scale(1.03);
+    }
+    100%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+}
+
+/* SHINE LINE EFFECT */
+.title::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-80%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.7),transparent);
+    transform:skewX(-20deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine{
+    0%{left:-80%;}
+    100%{left:140%;}
+}
+
+
+
+
+
+
+
+.title{
+    font-size:28px;
+    font-weight:800;
+    color:#0f172a;
+    letter-spacing:2px;
+
+    position:relative;
+    display:inline-block;
+
+    /* glowing animation */
+    animation: glowPulse 2.5s ease-in-out infinite;
+}
+
+/* MAIN GLOW */
+@keyframes glowPulse{
+    0%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+    50%{
+        text-shadow:
+            0 0 8px #3b82f6,
+            0 0 18px #60a5fa,
+            0 0 28px #93c5fd;
+        transform:scale(1.03);
+    }
+    100%{
+        text-shadow:0 0 0px #3b82f6;
+        transform:scale(1);
+    }
+}
+
+/* SHINE LINE EFFECT */
+.title::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-80%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(120deg,transparent,rgba(255,255,255,0.7),transparent);
+    transform:skewX(-20deg);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine{
+    0%{left:-80%;}
+    100%{left:140%;}
+}
+/* TOP BUTTON GROUP */
+.top-buttons{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+/* BUTTON DESIGN */
+.btn{
+    padding:10px 16px;
+    border:none;
+    border-radius:10px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+    font-size:13px;
+    transition:0.3s;
+    box-shadow:0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* HOVER EFFECT */
+.btn:hover{
+    transform:translateY(-2px);
+    opacity:0.9;
+}
+
+/* BACK */
+.back-btn{
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+}
+
+/* RECEIVED */
+.received-btn{
+    background:linear-gradient(135deg,#10b981,#059669);
+}
+
+/* DELETED */
+.deleted-btn{
+    background:linear-gradient(135deg,#ef4444,#dc2626);
+}
+/* ===== SCROLL FIX ===== */
+.table-scroll{
+    max-height: 260px;   /* ≈ 5 rows visible */
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+/* FORCE ROW HEIGHT */
+.table-scroll table tr{
+    height: 50px;
+}
+
+/* TABLE */
+table{
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 900px;
+    font-size: 13px;
+}
+
+/* HEADER */
+th{
+    padding:10px;
+    background:#111827;
+    color:white;
+}
+
+/* CELLS */
+td{
+    padding:8px;
+    border-bottom:1px solid #eee;
+}
+
+/* IMAGE */
+.small-img{
+    width:45px;
+    height:45px;
+    object-fit:cover;
+    border-radius:6px;
+    border:1px solid #ddd;
+}
+
+/* BODY */
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial;
+    background:linear-gradient(135deg,#eef2ff,#f8fafc);
+    text-transform:uppercase;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.title{
+    font-size:28px;
+    font-weight:bold;
+    color:#111827;
+}
+
+/* BUTTON */
+.btn{
+    padding:10px 14px;
+    border:none;
+    border-radius:8px;
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.back{background:#2563eb;}
+.add{background:#10b981;}
+
+/* BOX */
+.box{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:20px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:15px;
+}
+
+/* ITEM */
+.item{
+    padding:6px 0;
+    border-bottom:1px solid #f1f1f1;
+    font-size:13px;
+}
+
+/* FORM */
+input,select{
+    width:100%;
+    padding:10px;
+    margin:5px 0;
+    border:1px solid #ddd;
+    border-radius:8px;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- HEADER -->
+<div class="header">
+
+    <div class="title">
+        📦 ORDER MANAGEMENT
+    </div>
+
+    <div class="top-buttons">
+
+        <!-- BACK -->
+        <a href="/dashboard" class="btn back-btn">
+            ⬅  BACK TO DASHBOARD
+        </a>
+
+        <!-- RECEIVED ORDERS -->
+        <a href="/received_orders" class="btn received-btn">
+            📥 RECEIVED ORDERS
+        </a>
+
+        <!-- DELETED ORDERS -->
+        <a href="/deleted_orders" class="btn deleted-btn">
+            🗑 DELETED ORDERS
+        </a>
+
+    </div>
+
+</div>
+<!-- ALL PRODUCTS TABLE (FIXED SCROLL) -->
+<div class="box">
+    <h3>📦 ALL PRODUCTS FULL DETAILS</h3>
+
+    <!-- 🔥 SCROLL START -->
+    <div class="table-scroll">
+
+        <table>
+
+            <tr>
+                
+                <th>IMAGE</th>
+                <th>NAME</th>
+                <th>BARCODE</th>
+                <th>EXPIRE</th>
+                <th>COST</th>
+                <th>SELL</th>
+                <th>DISCOUNT</th>
+                <th>PROFIT</th>
+                <th>SOLD QTY</th>
+                <th>AVAILABLE QTY</th>
+            </tr>
+
+            {% for p in products_report %}
+            <tr>
+
+                <td>
+                    {% if p.image %}
+                        <img src="{{ p.image }}" class="small-img">
+                    {% else %}
+                        <img src="/static/no-image.png" class="small-img">
+                    {% endif %}
+                </td>
+
+                <td>{{ p.name }}</td>
+                <td>{{ p.barcode }}</td>
+                <td>{{ p.expire }}</td>
+                <td>RS {{ p.cost }}</td>
+                <td>RS {{ p.sell }}</td>
+                <td>RS {{ p.discount }}</td>
+                <td style="color:green;font-weight:bold;">RS {{ p.profit }}</td>
+                <td style="color:blue;font-weight:bold;">{{ p.get("sold_qty", 0) }}</td>
+                <td style="color:green;font-weight:bold;">{{ p.available_qty }}</td>
+
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+    <!-- 🔥 SCROLL END -->
+
+</div>
+
+<!-- ORDERED DETAILS (UNCHANGED) -->
+<div class="box">
+<h3>✅ ALREADY ORDERED FULL DETAILS</h3>
+
+<table>
+<tr style="background:#10b981;color:white;">
+    
+    <th>IMAGE</th>
+    <th>ORDER CODE</th>
+    <th>PRODUCT</th>
+    <th>QTY</th>
+    <th>UNIT</th>
+    <th>SUPPLIER</th>
+    <th>MOBILE</th>
+    <th>STATUS</th>
+    <th>DATE</th>
+    <th>ACTION</th>
+</tr>
+
+{% for o in ordered_items %}
+<tr>
+    <td>
+        {% if o.image %}
+        <img src="{{ url_for('static', filename='uploads/' + o.image) }}"
+             style="width:45px;height:45px;border-radius:6px;object-fit:cover;">
+        {% else %}
+        NO IMAGE
+        {% endif %}
+    </td>
+
+    <td>{{ o.order_code }}</td>
+    <td>{{ o.product }}</td>
+    <td>{{ o.qty }}</td>
+    <td>{{ o.unit }}</td>
+    <td>{{ o.supplier }}</td>
+    <td>{{ o.mobile }}</td>
+
+    <td>
+        <span style="background:#facc15;color:black;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:bold;">
+            {{ o.status }}
+        </span>
+    </td>
+
+    <td>{{ o.date }}</td>
+
+    <td>
+        <form action="/receive_order/{{ o.order_code }}" method="POST">
+            <input type="text" name="invoice_no" placeholder="INVOICE NO" required>
+            <input type="text" name="delivered_by" placeholder="DELIVERED BY" required>
+            <input type="number" step="0.01" name="invoice_amount" placeholder="INVOICE AMOUNT" required>
+            <input type="number" step="0.01" name="paid_amount" placeholder="PAID AMOUNT" required>
+            <input type="text" name="payment_method" placeholder="PAYMENT METHOD">
+
+            <button type="submit" class="btn add">✅ ORDER RECEIVED</button>
+        </form>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+<!-- ADD ORDER (UNCHANGED) -->
+<div class="box">
+    <h3>➕ ADD NEW ORDER</h3>
+
+    <form method="POST" action="/add_order">
+        <label>📦 PRODUCT NAME</label>
+        <input type="text" name="product" required>
+
+        <label>🔢 QUANTITY</label>
+        <input type="number" name="qty" required>
+
+        <label>⚖ UNIT TYPE</label>
+        <select name="unit">
+            <option>EACH</option>
+            <option>KG</option>
+            <option>GRAM</option>
+            <option>LITER</option>
+            <option>ML</option>
+        </select>
+
+        <label>📌 STATUS</label>
+        <select name="status">
+            <option>ORDERED</option>
+        </select>
+
+        <label>📅 ORDER DATE</label>
+        <input type="date" name="order_date" value="{{ today }}">
+
+        <h3>🏢 SUPPLIER DETAILS</h3>
+
+        <input type="text" name="supplier" placeholder="SUPPLIER NAME">
+        <input type="text" name="tel" placeholder="TELEPHONE">
+        <input type="text" name="mobile" placeholder="MOBILE NUMBER">
+        <input type="email" name="email" placeholder="EMAIL ADDRESS">
+
+        <textarea name="address" placeholder="ADDRESS"></textarea>
+        <textarea name="note" placeholder="NOTE"></textarea>
+
+        <button class="btn add" type="submit">SAVE ORDER</button>
+    </form>
+</div>
+
+<!-- GRID (UNCHANGED) -->
+<div class="grid">
+    <div class="box">
+        <h3>📉 LOW STOCK ITEMS</h3>
+        {% for p in low_stock %}
+        <div class="item">{{ p.name }} - STOCK: {{ p.stock }}</div>
+        {% endfor %}
+    </div>
+
+    <div class="box">
+        <h3>📦 ALL PRODUCTS</h3>
+        {% for p in products %}
+        <div class="item">{{ p.name }} - {{ p.stock }}</div>
+        {% endfor %}
+    </div>
+
+</div>
+
+</body>
+</html>

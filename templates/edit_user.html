@@ -1,0 +1,44 @@
+﻿<h2>Edit Permissions - {{ user.username }}</h2>
+
+<form method="POST">
+
+    <label>
+        <input type="checkbox" name="view_reports"
+        {% if user.view_reports == "yes" %}checked{% endif %}>
+        📈 Sales Reports Access
+    </label>
+    <br><br>
+
+    <label>
+        <input type="checkbox" name="refunds"
+        {% if user.refunds == "yes" %}checked{% endif %}>
+        ↩ Refunds Reports Access
+    </label>
+    <br><br>
+
+    <label>
+        <input type="checkbox" name="inventory"
+        {% if user.inventory == "yes" %}checked{% endif %}>
+        📦 Inventory Access
+    </label>
+    <br><br>
+
+    <label>
+        <input type="checkbox" name="dashboard"
+        {% if user.dashboard == "yes" %}checked{% endif %}>
+        🏠 Dashboard Access
+    </label>
+    <br><br>
+
+     </label>
+
+<input type="checkbox" name="pos" {% if user.pos == "yes" %}checked{% endif %}>
+ 📦 POS Access
+    <label>
+ <br><br>
+ 
+
+    </label>
+    <button type="submit">💾 Save Permissions</button>
+
+</form>
